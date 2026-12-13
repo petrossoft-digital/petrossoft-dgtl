@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Store Check &amp; Reviews | Petrossoft Digital</title>
+  <meta name="description" content="Shopify store link check, review checklist, and customer feedback for Petrossoft Digital — E-Commerce, Creative Design, Marketing, Data Analysis &amp; Tech." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #22d3ee;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.08), transparent 45%),
+                  radial-gradient(circle at top left, rgba(245, 158, 11, 0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #f8fafc;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 56px 0 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 740px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+    }
+
+    .section-lead {
+      margin: 0 0 22px;
+      color: var(--subtle);
+      max-width: 740px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .tool-box {
+      background: linear-gradient(145deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .field textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .checks {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .output-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .quote {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .author {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      margin-top: 24px;
+      color: var(--subtle);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span>
+          <span>Petrossoft Digital</span>
+          <span class="brand-tag">Let's build something iconic</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="./index.html">Home</a>
+        <a href="#store-check">Shopify Link Check</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#send-review">Send Request / Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <span class="eyebrow">E-Commerce &bull; Creative Design &bull; Marketing &bull; Data Analysis &bull; Tech</span>
+        <h1>Shopify Store Link Check &amp; Client Reviews</h1>
+        <p class="lead">
+          Paste a Shopify store link to prepare a structured storefront check and send it straight to
+          WhatsApp or Email, and browse feedback from store setup, design, and buyer interactions.
+        </p>
+      </section>
+
+      <section id="store-check">
+        <h2 class="section-title">Shopify Store Link &amp; Quick-Audit Helper</h2>
+        <p class="section-lead">
+          Browsers cannot read private store dashboards from a link alone, so this helper turns any
+          Shopify URL into a clear review checklist and pre-filled message you can send for a personal audit.
+        </p>
+        <div class="grid-2">
+          <div class="tool-box">
+            <span class="pill">Interactive Link Check</span>
+            <h3>Paste a Shopify Link</h3>
+            <div class="field">
+              <label for="store-url">Shopify Store URL</label>
+              <input id="store-url" type="text" placeholder="e.g. https://your-store.myshopify.com" />
+            </div>
+
+            <div class="field">
+              <label>What Should We Check?</label>
+              <div class="checks">
+                <label><input type="checkbox" class="audit-check" value="Homepage & first-impression clarity" checked /> Homepage &amp; first-impression clarity</label>
+                <label><input type="checkbox" class="audit-check" value="Collection organization & navigation" checked /> Collection organization &amp; navigation</label>
+                <label><input type="checkbox" class="audit-check" value="Product titles, descriptions & pricing/currency" checked /> Product titles, descriptions &amp; pricing/currency</label>
+                <label><input type="checkbox" class="audit-check" value="Mobile layout & checkout flow" /> Mobile layout &amp; checkout flow</label>
+                <label><input type="checkbox" class="audit-check" value="Visual assets, flyers & brand consistency" /> Visual assets, flyers &amp; brand consistency</label>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button" id="build-check-btn">Generate Link Summary</button>
+              <a class="btn btn-whatsapp" id="wa-audit-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20a%20Shopify%20store%20review." target="_blank" rel="noopener noreferrer">
+                Send to WhatsApp
+              </a>
+            </div>
+
+            <div class="output-box" id="audit-output">
+              Paste a Shopify URL above and tap "Generate Link Summary" to format your store link, validate the address format, and prepare a message for WhatsApp or the form.
+            </div>
+          </div>
+
+          <div class="card" id="send-review">
+            <span class="pill">Formspree Inquiry &amp; Feedback</span>
+            <h3>Send Your Store Review Request or Feedback</h3>
+            <p style="margin-bottom: 14px; color: var(--muted); font-size: 0.92rem;">
+              Replace <code>YOUR_FORMSPREE_ID</code> in the form action with your real Formspree form ID.
+            </p>
+            <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+              <div class="field">
+                <label for="sender-name">Your Name</label>
+                <input id="sender-name" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field">
+                <label for="sender-email">Your Email</label>
+                <input id="sender-email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="field">
+                <label for="submission-type">Type of Message</label>
+                <select id="submission-type" name="type">
+                  <option value="Shopify Store Link Review">Shopify Store Link Review</option>
+                  <option value="Customer / Client Review">Customer / Client Review</option>
+                  <option value="Creative Design / Flyer / Brochure Request">Creative Design / Flyer / Brochure Request</option>
+                  <option value="Marketing / Data Analysis / Tech Inquiry">Marketing / Data Analysis / Tech Inquiry</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="reply-via">Preferred Reply Channel</label>
+                <select id="reply-via" name="preferred_channel">
+                  <option value="WhatsApp (+2348129260466)">WhatsApp</option>
+                  <option value="Email (petrossoft.dgt@gmail.com)">Email</option>
+                  <option value="Instagram (@petrossoftdgtl)">Instagram</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="audit-notes">Store Link, Review Details, or Notes</label>
+                <textarea id="audit-notes" name="message" placeholder="Paste your Shopify URL or share your review / project details..." required></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Submit via Formspree</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews">
+        <h2 class="section-title">Customer &amp; Client Reviews</h2>
+        <p class="section-lead">
+          Feedback from store setup work, design deliverables, and buyer interactions. Replace these
+          starter slots with your own real client quotes as you collect them.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill">Storefront &amp; Catalog Setup</span>
+            <p class="quote">
+              &ldquo;Clear collection structure and organized product presentation made browsing and
+              comparing options much easier.&rdquo;
+            </p>
+            <div class="author">
+              Store &amp; Merchandising Feedback
+              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Flyers &amp; Creative Design</span>
+            <p class="quote">
+              &ldquo;Clean visual hierarchy and practical layout choices that kept key details easy to
+              read at a glance.&rdquo;
+            </p>
+            <div class="author">
+              Design &amp; Promo Asset Feedback
+              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Data Analysis &amp; Strategy</span>
+            <p class="quote">
+              &ldquo;Helpful side-by-side comparison and structured notes that made deciding on next steps
+              straightforward.&rdquo;
+            </p>
+            <div class="author">
+              Research &amp; Workflow Feedback
+              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>Petrossoft Digital &mdash; E-Commerce | Creative Design | Marketing | Data Analysis | Tech</span>
+      <div class="footer-links">
+        <a href="./index.html">Portfolio Home</a>
+        <a href="https://wa.me/2348129260466" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:petrossoft.dgt@gmail.com">Email</a>
+        <a href="https://instagram.com/petrossoftdgtl" target="_blank" rel="noopener noreferrer">Instagram (@petrossoftdgtl)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const urlInput = document.getElementById("store-url");
+      const btn = document.getElementById("build-check-btn");
+      const output = document.getElementById("audit-output");
+      const waLink = document.getElementById("wa-audit-link");
+      const notesArea = document.getElementById("audit-notes");
+
+      btn.addEventListener("click", function () {
+        let raw = urlInput.value.trim();
+        if (!raw) {
+          output.textContent = "Please enter a Shopify store URL first (for example: https://example.myshopify.com).";
+          return;
+        }
+        if (!/^https?:\/\//i.test(raw)) {
+          raw = "https://" + raw;
+        }
+
+        const isShopifyStyle = /\.myshopify\.com/i.test(raw);
+        const selectedChecks = Array.from(document.querySelectorAll(".audit-check:checked")).map(
+          (el) => "- " + el.value
+        );
+
+        const summary =
+          "Store URL: " +
+          raw +
+          "\nDetected Format: " +
+          (isShopifyStyle ? "Standard .myshopify.com address" : "Custom or non-.myshopify.com domain (verify DNS & Shopify hosting)") +
+          "\nSelected Focus Areas:\n" +
+          (selectedChecks.length ? selectedChecks.join("\n") : "- General storefront review");
+
+        output.textContent = summary;
+        if (notesArea) {
+          notesArea.value = summary;
+        }
+
+        const waMessage =
+          "Hello Petrossoft Digital, I would like a Shopify review for:\n" + summary;
+        waLink.href = "https://wa.me/2348129260466?text=" + encodeURIComponent(waMessage);
+      });
+    })();
+  </script>
+</body>
+</html>
