@@ -91,6 +91,7 @@
       border: 2px solid var(--cyan);
       flex-shrink: 0;
       overflow: hidden;
+      position: relative;
     }
 
     .brand-mark img {
@@ -98,6 +99,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .brand-mark.no-img .brand-fallback {
+      display: inline;
+    }
+
+    .brand-mark:not(.no-img) .brand-fallback {
+      display: none;
     }
 
     .brand-name {
@@ -280,6 +289,25 @@
       display: block;
     }
 
+    .quote {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .author {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -381,9 +409,9 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <!-- Once uploaded to your repo, replace PS below with: <img src="./logo.jpg" alt="Petrossoft Digital logo" /> -->
-          PS
+        <span class="brand-mark" id="brand-logo-wrap">
+          <img src="./logo.jpg" alt="Petrossoft Digital logo" onerror="this.parentElement.classList.add('no-img');" />
+          <span class="brand-fallback" aria-hidden="true">PS</span>
         </span>
         <span>
           <span class="brand-name">Petrossoft Digital</span>
@@ -394,6 +422,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#graphics">Graphics &amp; Flyers</a>
         <a href="#work">Case Work</a>
+        <a href="./store-check.html">Store Check &amp; Reviews</a>
         <a href="#contact">Start a Project</a>
       </nav>
     </div>
@@ -412,6 +441,7 @@
         <div class="actions">
           <a class="btn btn-primary" href="#contact">Start a Project</a>
           <a class="btn btn-secondary" href="#graphics">View Design Work</a>
+          <a class="btn btn-secondary" href="./store-check.html">Shopify Store Check &amp; Reviews</a>
         </div>
       </section>
 
@@ -549,6 +579,51 @@
         </div>
       </section>
 
+      <section id="reviews">
+        <h2 class="section-title">Customer &amp; Client Reviews</h2>
+        <p class="section-lead">
+          Feedback from store setup work, design deliverables, and buyer interactions. Swap in your
+          real client or buyer quotes as you collect them, or open the <a href="./store-check.html" style="color: var(--cyan); text-decoration: underline;">Store Check &amp; Reviews page</a> to submit more.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill">Storefront &amp; Catalog Setup</span>
+            <p class="quote">
+              &ldquo;Clear collection structure and organized product presentation made browsing and
+              comparing options much easier.&rdquo;
+            </p>
+            <div class="author">
+              Store &amp; Merchandising Feedback
+              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Flyers &amp; Creative Design</span>
+            <p class="quote">
+              &ldquo;Clean visual hierarchy and practical layout choices that kept key details easy to
+              read at a glance.&rdquo;
+            </p>
+            <div class="author">
+              Design &amp; Promo Asset Feedback
+              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Data Analysis &amp; Strategy</span>
+            <p class="quote">
+              &ldquo;Helpful side-by-side comparison and structured notes that made deciding on next steps
+              straightforward.&rdquo;
+            </p>
+            <div class="author">
+              Research &amp; Workflow Feedback
+              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="contact">
         <h2 class="section-title">Start a Project</h2>
         <p class="section-lead">
@@ -589,62 +664,4 @@
                   <option value="Email">Email</option>
                   <option value="Instagram DM">Instagram DM</option>
                 </select>
-              </div>
-
-              <div class="field">
-                <label for="project-details">Project Details &amp; Goals</label>
-                <textarea id="project-details" name="message" placeholder="Share what you need, your timeline, and any helpful links..." required></textarea>
-              </div>
-
-              <button class="btn btn-primary" type="submit">Send Inquiry</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <span class="pill">Direct Channels</span>
-            <h3>Connect With Petrossoft Digital</h3>
-            <p style="margin-bottom: 16px;">
-              Prefer chatting directly? Use WhatsApp or Email right away, or check out the page on Instagram.
-            </p>
-            <ul class="channel-list">
-              <li>
-                <strong>WhatsApp:</strong>
-                <a href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
-                  +234 812 926 0466
-                </a>
-              </li>
-              <li>
-                <strong>Email:</strong>
-                <a href="mailto:petrossoft.dgt@gmail.com">petrossoft.dgt@gmail.com</a>
-              </li>
-              <li>
-                <strong>Instagram:</strong>
-                <a href="https://instagram.com/petrossoftdgtl" target="_blank" rel="noopener noreferrer">@petrossoftdgtl</a>
-              </li>
-            </ul>
-            <div class="actions">
-              <a class="btn btn-whatsapp" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
-                Message on WhatsApp
-              </a>
-              <a class="btn btn-secondary" href="mailto:petrossoft.dgt@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Petrossoft%20Digital">
-                Send an Email
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>Petrossoft Digital &mdash; E-Commerce | Creative Design | Marketing | Data Analysis | Tech</span>
-      <div class="footer-links">
-        <a href="https://wa.me/2348129260466" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="mailto:petrossoft.dgt@gmail.com">Email</a>
-        <a href="https://instagram.com/petrossoftdgtl" target="_blank" rel="noopener noreferrer">Instagram (@petrossoftdgtl)</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+        
