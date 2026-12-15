@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shopify Store Check &amp; Reviews | Petrossoft Digital</title>
-  <meta name="description" content="Shopify store link check, review checklist, and customer feedback for Petrossoft Digital — E-Commerce, Creative Design, Marketing, Data Analysis &amp; Tech." />
+  <title>Site, Store &amp; Social Audit &amp; Reviews | Petrossoft Digital</title>
+  <meta name="description" content="Paste your website, Shopify store, or social media link for a structured audit, see how Petrossoft Digital helps, and order or request support." />
   <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <style>
     :root {
@@ -357,9 +357,10 @@
       </a>
       <nav class="nav-links" aria-label="Page navigation">
         <a href="./index.html">Home</a>
-        <a href="#store-check">Shopify Link Check</a>
+        <a href="#site-check">Site &amp; Store Check</a>
+        <a href="#social-audit">Social Link Audit</a>
         <a href="#reviews">Reviews</a>
-        <a href="#send-review">Send Request / Review</a>
+        <a href="#send-review">Send Request</a>
       </nav>
     </div>
   </header>
@@ -367,55 +368,66 @@
   <main>
     <div class="container">
       <section class="hero">
-        <span class="eyebrow">E-Commerce &bull; Creative Design &bull; Marketing &bull; Data Analysis &bull; Tech</span>
-        <h1>Shopify Store Link Check &amp; Client Reviews</h1>
+        <span class="eyebrow">E-Commerce &bull; Web Design, Dev &amp; Audit &bull; Social Media Management &bull; Creative Design</span>
+        <h1>Site, Store &amp; Social Media Audit</h1>
         <p class="lead">
-          Paste a Shopify store link to prepare a structured storefront check and send it straight to
-          WhatsApp or Email, and browse feedback from store setup, design, and buyer interactions.
+          Paste a website, Shopify store, or social media link to run a structured check, see how
+          Petrossoft Digital helps improve and fix what is needed, and order or send your request directly.
         </p>
       </section>
 
-      <section id="store-check">
-        <h2 class="section-title">Shopify Store Link &amp; Quick-Audit Helper</h2>
+      <section id="site-check">
+        <h2 class="section-title">Paste Your Link to Check for Faults</h2>
         <p class="section-lead">
-          Browsers cannot read private store dashboards from a link alone, so this helper turns any
-          Shopify URL into a clear review checklist and pre-filled message you can send for a personal audit.
+          Pick your site type, tick the areas where you suspect faults or want improvements, and generate
+          a ready-to-send audit and repair summary.
         </p>
         <div class="grid-2">
           <div class="tool-box">
-            <span class="pill">Interactive Link Check</span>
-            <h3>Paste a Shopify Link</h3>
+            <span class="pill">Interactive Fault &amp; Link Checker</span>
+            <h3>Site / Store URL Audit</h3>
+
             <div class="field">
-              <label for="store-url">Shopify Store URL</label>
-              <input id="store-url" type="text" placeholder="e.g. https://your-store.myshopify.com" />
+              <label for="site-type">Site Type</label>
+              <select id="site-type">
+                <option value="Business / Portfolio Website">Business / Portfolio Website</option>
+                <option value="Shopify / E-Commerce Store">Shopify / E-Commerce Store</option>
+                <option value="Landing Page / Booking Page">Landing Page / Booking Page</option>
+              </select>
             </div>
 
             <div class="field">
-              <label>What Should We Check?</label>
+              <label for="store-url">Website or Store URL</label>
+              <input id="store-url" type="text" placeholder="e.g. https://yourwebsite.com or https://your-store.myshopify.com" />
+            </div>
+
+            <div class="field">
+              <label>Faults &amp; Areas to Inspect</label>
               <div class="checks">
-                <label><input type="checkbox" class="audit-check" value="Homepage & first-impression clarity" checked /> Homepage &amp; first-impression clarity</label>
-                <label><input type="checkbox" class="audit-check" value="Collection organization & navigation" checked /> Collection organization &amp; navigation</label>
-                <label><input type="checkbox" class="audit-check" value="Product titles, descriptions & pricing/currency" checked /> Product titles, descriptions &amp; pricing/currency</label>
-                <label><input type="checkbox" class="audit-check" value="Mobile layout & checkout flow" /> Mobile layout &amp; checkout flow</label>
-                <label><input type="checkbox" class="audit-check" value="Visual assets, flyers & brand consistency" /> Visual assets, flyers &amp; brand consistency</label>
+                <label><input type="checkbox" class="audit-check" value="Broken links, missing images, or navigation errors" checked /> Broken links, missing images, or navigation errors</label>
+                <label><input type="checkbox" class="audit-check" value="Mobile responsiveness & layout alignment faults" checked /> Mobile responsiveness &amp; layout alignment faults</label>
+                <label><input type="checkbox" class="audit-check" value="Contact forms, WhatsApp buttons & lead capture flow" checked /> Contact forms, WhatsApp buttons &amp; lead capture flow</label>
+                <label><input type="checkbox" class="audit-check" value="Homepage clarity, visual hierarchy & brand design" /> Homepage clarity, visual hierarchy &amp; brand design</label>
+                <label><input type="checkbox" class="audit-check" value="Store collections, product pages & checkout flow" /> Store collections, product pages &amp; checkout flow</label>
+                <label><input type="checkbox" class="audit-check" value="Page titles, favicon & social share preview tags" /> Page titles, favicon &amp; social share preview tags</label>
               </div>
             </div>
 
             <div class="actions">
-              <button class="btn btn-primary" type="button" id="build-check-btn">Generate Link Summary</button>
-              <a class="btn btn-whatsapp" id="wa-audit-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20a%20Shopify%20store%20review." target="_blank" rel="noopener noreferrer">
+              <button class="btn btn-primary" type="button" id="build-check-btn">Check Link &amp; Recommend Fixes</button>
+              <a class="btn btn-whatsapp" id="wa-audit-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20a%20site%20audit%20and%20repair%20quote." target="_blank" rel="noopener noreferrer">
                 Send to WhatsApp
               </a>
             </div>
 
             <div class="output-box" id="audit-output">
-              Paste a Shopify URL above and tap "Generate Link Summary" to format your store link, validate the address format, and prepare a message for WhatsApp or the form.
+              Paste your website or store URL above and tap "Check Link &amp; Recommend Fixes" to run a URL format &amp; HTTPS check and match your selected fault areas to Petrossoft Digital services.
             </div>
           </div>
 
           <div class="card" id="send-review">
-            <span class="pill">Formspree Inquiry &amp; Feedback</span>
-            <h3>Send Your Store Review Request or Feedback</h3>
+            <span class="pill">Order Service, Audit or Review</span>
+            <h3>Send Your Link or Request</h3>
             <p style="margin-bottom: 14px; color: var(--muted); font-size: 0.92rem;">
               Replace <code>YOUR_FORMSPREE_ID</code> in the form action with your real Formspree form ID.
             </p>
@@ -431,12 +443,14 @@
               </div>
 
               <div class="field">
-                <label for="submission-type">Type of Message</label>
+                <label for="submission-type">What Do You Need?</label>
                 <select id="submission-type" name="type">
+                  <option value="Web Design, Dev & Fault Repair">Web Design, Dev &amp; Fault Repair</option>
+                  <option value="Social Media Audit & Management Order">Social Media Audit &amp; Management Order</option>
+                  <option value="New Website / Landing Page Build">New Website / Landing Page Build</option>
                   <option value="Shopify Store Link Review">Shopify Store Link Review</option>
                   <option value="Customer / Client Review">Customer / Client Review</option>
                   <option value="Creative Design / Flyer / Brochure Request">Creative Design / Flyer / Brochure Request</option>
-                  <option value="Marketing / Data Analysis / Tech Inquiry">Marketing / Data Analysis / Tech Inquiry</option>
                 </select>
               </div>
 
@@ -450,8 +464,8 @@
               </div>
 
               <div class="field">
-                <label for="audit-notes">Store Link, Review Details, or Notes</label>
-                <textarea id="audit-notes" name="message" placeholder="Paste your Shopify URL or share your review / project details..." required></textarea>
+                <label for="audit-notes">Link, Audit Summary, Order Details, or Review</label>
+                <textarea id="audit-notes" name="message" placeholder="Paste your website, store, or social media link and what you want to order or fix..." required></textarea>
               </div>
 
               <button class="btn btn-primary" type="submit">Submit via Formspree</button>
@@ -460,106 +474,103 @@
         </div>
       </section>
 
-      <section id="reviews">
-        <h2 class="section-title">Customer &amp; Client Reviews</h2>
+      <section id="social-audit">
+        <h2 class="section-title">Social Media Link Audit &amp; Order</h2>
         <p class="section-lead">
-          Feedback from store setup work, design deliverables, and buyer interactions. Replace these
-          starter slots with your own real client quotes as you collect them.
+          Paste your Facebook, LinkedIn, TikTok, Instagram, or other social page link to get a clear
+          audit note and see how Petrossoft Digital can step in to organize and grow your presence.
+        </p>
+        <div class="grid-2">
+          <div class="tool-box">
+            <span class="pill">Social Media Link Check</span>
+            <h3>Audit Your Social Page Link</h3>
+
+            <div class="field">
+              <label for="social-platform">Social Platform</label>
+              <select id="social-platform">
+                <option value="Facebook">Facebook</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Other Social / Creator Page">Other Social / Creator Page</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="social-url">Social Media Profile or Page Link</label>
+              <input id="social-url" type="text" placeholder="e.g. https://www.tiktok.com/@yourpage or https://www.linkedin.com/in/yourname" />
+            </div>
+
+            <div class="field">
+              <label>What Needs Attention on Your Page?</label>
+              <div class="checks">
+                <label><input type="checkbox" class="social-check" value="Inconsistent posting & weak content direction" checked /> Inconsistent posting &amp; weak content direction</label>
+                <label><input type="checkbox" class="social-check" value="Visuals, flyers & post graphics need a cleaner look" checked /> Visuals, flyers &amp; post graphics need a cleaner look</label>
+                <label><input type="checkbox" class="social-check" value="Bio, page positioning & clear order/inquiry call-to-action" checked /> Bio, page positioning &amp; clear order/inquiry call-to-action</label>
+                <label><input type="checkbox" class="social-check" value="Short-form video hooks, promos & campaign ideas" /> Short-form video hooks, promos &amp; campaign ideas</label>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button" id="run-social-audit-btn">Run Social Audit &amp; Prepare Order</button>
+              <a class="btn btn-whatsapp" id="wa-social-order-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20to%20order%20social%20media%20management%20and%20audit%20help." target="_blank" rel="noopener noreferrer">
+                Order via WhatsApp
+              </a>
+              <a class="btn btn-secondary" href="#send-review" id="fill-social-form-btn">Send via Form</a>
+            </div>
+
+            <div class="output-box" id="social-audit-output">
+              Paste a social media link above and tap "Run Social Audit &amp; Prepare Order" to see constructive audit feedback, how Petrossoft Digital can help, and a ready-to-send order message.
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill">How Petrossoft Digital Helps</span>
+            <h3>Constructive Social &amp; Visual Support</h3>
+            <p style="margin-bottom: 12px;">
+              Instead of leaving you guessing what to post or design next, we combine social media
+              management with clean visuals and clear inquiry paths:
+            </p>
+            <ul class="collections-list">
+              <li><strong>Structured Content &amp; Captions:</strong> Clear post angles and captions aligned with what your audience actually cares about.</li>
+              <li><strong>Branded Flyers &amp; Post Graphics:</strong> Cohesive visuals and promotional layouts built to stand out in the feed.</li>
+              <li><strong>Video &amp; Campaign Direction:</strong> Practical short-form concepts, hooks, and promo ideas to keep momentum steady.</li>
+              <li><strong>Inquiry &amp; Order Flow:</strong> Clear bio/CTA setup so interested people can order or message without friction.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="fix-services">
+        <h2 class="section-title">Services to Fix Website &amp; Store Faults</h2>
+        <p class="section-lead">
+          Once your link is checked, here is how we repair and upgrade your site:
         </p>
         <div class="grid-3">
           <article class="card">
-            <span class="pill">Storefront &amp; Catalog Setup</span>
-            <p class="quote">
-              &ldquo;Clear collection structure and organized product presentation made browsing and
-              comparing options much easier.&rdquo;
+            <span class="pill">Front-End Dev &amp; Layout Repair</span>
+            <h3>Mobile &amp; Broken-UI Fixes</h3>
+            <p>
+              Fixing cut-off text, misaligned cards, broken image paths, overlapping buttons, and layouts
+              that break on mobile screens.
             </p>
-            <div class="author">
-              Store &amp; Merchandising Feedback
-              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
-            </div>
           </article>
 
           <article class="card">
-            <span class="pill">Flyers &amp; Creative Design</span>
-            <p class="quote">
-              &ldquo;Clean visual hierarchy and practical layout choices that kept key details easy to
-              read at a glance.&rdquo;
+            <span class="pill">Forms, Links &amp; Lead Capture</span>
+            <h3>Working Inquiries &amp; CTAs</h3>
+            <p>
+              Repairing dead links, wiring up Formspree contact forms, adding direct WhatsApp buttons,
+              and fixing navigation menus.
             </p>
-            <div class="author">
-              Design &amp; Promo Asset Feedback
-              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
-            </div>
           </article>
 
           <article class="card">
-            <span class="pill">Data Analysis &amp; Strategy</span>
-            <p class="quote">
-              &ldquo;Helpful side-by-side comparison and structured notes that made deciding on next steps
-              straightforward.&rdquo;
+            <span class="pill">Redesign &amp; Store Polish</span>
+            <h3>Modern Rebuild &amp; Brand Upgrade</h3>
+            <p>
+              Upgrading outdated pages with clean typography, custom flyers/graphics, page titles and
+              favicons, and organized Shopify collections.
             </p>
-            <div class="author">
-              Research &amp; Workflow Feedback
-              <span class="role">Sample Slot &bull; Replace with real client or buyer quote</span>
-            </div>
           </article>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>Petrossoft Digital &mdash; E-Commerce | Creative Design | Marketing | Data Analysis | Tech</span>
-      <div class="footer-links">
-        <a href="./index.html">Portfolio Home</a>
-        <a href="https://wa.me/2348129260466" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="mailto:petrossoft.dgt@gmail.com">Email</a>
-        <a href="https://instagram.com/petrossoftdgtl" target="_blank" rel="noopener noreferrer">Instagram (@petrossoftdgtl)</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const urlInput = document.getElementById("store-url");
-      const btn = document.getElementById("build-check-btn");
-      const output = document.getElementById("audit-output");
-      const waLink = document.getElementById("wa-audit-link");
-      const notesArea = document.getElementById("audit-notes");
-
-      btn.addEventListener("click", function () {
-        let raw = urlInput.value.trim();
-        if (!raw) {
-          output.textContent = "Please enter a Shopify store URL first (for example: https://example.myshopify.com).";
-          return;
-        }
-        if (!/^https?:\/\//i.test(raw)) {
-          raw = "https://" + raw;
-        }
-
-        const isShopifyStyle = /\.myshopify\.com/i.test(raw);
-        const selectedChecks = Array.from(document.querySelectorAll(".audit-check:checked")).map(
-          (el) => "- " + el.value
-        );
-
-        const summary =
-          "Store URL: " +
-          raw +
-          "\nDetected Format: " +
-          (isShopifyStyle ? "Standard .myshopify.com address" : "Custom or non-.myshopify.com domain (verify DNS & Shopify hosting)") +
-          "\nSelected Focus Areas:\n" +
-          (selectedChecks.length ? selectedChecks.join("\n") : "- General storefront review");
-
-        output.textContent = summary;
-        if (notesArea) {
-          notesArea.value = summary;
-        }
-
-        const waMessage =
-          "Hello Petrossoft Digital, I would like a Shopify review for:\n" + summary;
-        waLink.href = "https://wa.me/2348129260466?text=" + encodeURIComponent(waMessage);
-      });
-    })();
-  </script>
-</body>
-</html>
+ 
