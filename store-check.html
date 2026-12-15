@@ -425,7 +425,7 @@
             </div>
 
             <div class="actions">
-              <button class="btn btn-primary" type="button" id="build-check-btn">Check Link &amp; Recommend Fixes</button>
+              <button class="btn btn-primary" type="button" id="build-check-btn" onclick="psRunSiteAudit()">Check Link &amp; Recommend Fixes</button>
               <a class="btn btn-whatsapp" id="wa-audit-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20a%20site%20audit%20and%20repair%20quote." target="_blank" rel="noopener noreferrer">
                 Send to WhatsApp
               </a>
@@ -523,11 +523,11 @@
             </div>
 
             <div class="actions">
-              <button class="btn btn-primary" type="button" id="run-social-audit-btn">Run Social Audit &amp; Prepare Order</button>
+              <button class="btn btn-primary" type="button" id="run-social-audit-btn" onclick="psRunSocialAudit(false)">Run Social Audit &amp; Prepare Order</button>
               <a class="btn btn-whatsapp" id="wa-social-order-link" href="https://wa.me/2348129260466?text=Hello%20Petrossoft%20Digital%2C%20I%20would%20like%20to%20order%20social%20media%20management%20and%20audit%20help." target="_blank" rel="noopener noreferrer">
                 Order via WhatsApp
               </a>
-              <a class="btn btn-secondary" href="#send-review" id="fill-social-form-btn">Send via Form</a>
+              <a class="btn btn-secondary" href="#send-review" id="fill-social-form-btn" onclick="psRunSocialAudit(true)">Send via Form</a>
             </div>
 
             <div class="output-box" id="social-audit-output">
@@ -578,6 +578,4 @@
 
           <article class="card">
             <span class="pill">Redesign &amp; Store Polish</span>
-            <h3>Modern Rebuild &amp; Brand Upgrade</h3>
-            <p>
-              Upgrading outdated pages with 
+            <h3>Modern
