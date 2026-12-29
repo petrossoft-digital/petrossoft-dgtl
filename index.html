@@ -1,673 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petrossoft Digital | E-Commerce, Web Design, Dev &amp; Audit, Creative Design, Marketing, Data Analysis &amp; Tech</title>
-  <meta name="description" content="Petrossoft Digital — E-Commerce, Web Design, Dev &amp; Audit, Social Media Management, Creative Design, Marketing, Data Analysis &amp; Tech. Let's build something iconic." />
-  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #172033;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --subtle: #94a3b8;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --cyan: #22d3ee;
-      --border: rgba(148, 163, 184, 0.18);
-      --radius: 16px;
-      --max: 1080px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petrossoft Digital | AI product commercials, 3D miniature ads and websites</title>
+<meta name="description" content="Petrossoft Digital makes AI product commercials, 3D miniature video ads, and the websites they send buyers to. Send photos of your product to start.">
+<link rel="canonical" href="https://petrossoft-digital.github.io/petrossoft-dgtl/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.8 -4.03 20.05 20.05'%3E%3Cpath fill='%23041e41' d='M-9-9H40V40H-9z'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M0 0L8.66025 0L8.66025 8L3.4641 8L3.4641 12L0 12ZM3.4641 2L3.4641 6L6.9282 4Z'/%3E%3Cpath fill='%2300b4d7' d='M9.52628 0L16.4545 0L16.4545 2L12.9904 4L16.4545 6L16.4545 12L9.52628 12L9.52628 10L12.9904 8L9.52628 6Z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your product, filmed without a film crew">
+<meta property="og:description" content="AI product commercials, 3D miniature video ads, and the websites they send buyers to.">
+<meta property="og:url" content="https://petrossoft-digital.github.io/petrossoft-dgtl/">
+<meta property="og:image" content="https://petrossoft-digital.github.io/petrossoft-dgtl/share.png">
+<meta name="theme-color" content="#041e41">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Hero */
+.hero{overflow:hidden;padding-block:var(--s7) var(--s8)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s5);align-items:center}
+.hero h1{font-size:clamp(2.6rem,1.3rem + 5vw,5.1rem)}
+.hero-copy{display:grid;gap:var(--s5)}
+.set{width:calc(100% + 40px);display:block}
+.dolly{animation:track 5s 600ms var(--ease) 2 alternate}
+@keyframes track{to{transform:translate(-1.3px,.75px)}}
+@media(max-width:860px){.hero{padding-block:var(--s6)}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.set{width:calc(100% + 24px);margin-inline:-12px}}
 
-    * {
-      box-sizing: border-box;
-    }
+/* Link check band */
+.check{background:var(--live);color:var(--ink);padding-block:var(--s7)}
+.check .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--s5) var(--s7);align-items:end}
+.check h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.25rem)}
+.check p{max-width:30em;margin-top:var(--s2)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s3);align-items:end}
+.go input{border-color:var(--white)!important}
+.go .err{grid-column:1/-1;background:var(--ink);color:var(--on-ink);padding:var(--s3) var(--s4);margin:0;max-width:none}
+@media(max-width:860px){.check .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.go{grid-template-columns:minmax(0,1fr)}.go .btn{justify-self:start}}
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* Services */
+.services{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7) var(--s8);align-items:start}
+.services .side{position:sticky;top:112px;display:grid;gap:var(--s6)}
+.services .trio{width:min(100%,380px)}
+.services .trio .body{fill:var(--ink)}.services .trio .cut{fill:var(--paper)}.services .trio .cut.in{fill:var(--live)}
+.svc li{position:relative;border-top:2px solid var(--ink)}
+.svc li:last-child{border-bottom:2px solid var(--ink)}
+.svc label{display:grid;gap:var(--s2);padding:var(--s5) var(--s5) var(--s6) 60px;cursor:pointer;transition:background var(--fast)}
+.svc label:hover{background:var(--paper-deep)}
+.svc input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.svc .node{position:absolute;left:18px;top:34px;width:22px;height:22px}
+.svc input:checked~.node{border:0;background:var(--ink);clip-path:var(--play)}
+.svc input:focus-visible~label{outline:3px solid var(--ink);outline-offset:-3px}
+.svc b{font-size:clamp(1.5rem,1.1rem + 1.5vw,2.125rem);font-weight:900;font-variation-settings:"SHRP" 100;letter-spacing:-.03em;line-height:1.1}
+.svc p{color:var(--ink-soft);max-width:36em;font-size:1.0625rem}
+.svc .add{font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.svc .add::after{content:"Add to my project"}.svc input:checked~label .add::after{content:"Added. Tap to remove"}
+.svc input:checked~label{background:var(--live)}.svc input:checked~label p{color:var(--ink)}
+@media(max-width:860px){.services{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.services .side{position:static;grid-template-columns:minmax(0,1fr) 104px;align-items:start;gap:var(--s4)}.services .trio{width:104px}.svc label{padding-left:44px;padding-right:var(--s3)}.svc .node{left:8px;top:29px}}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.08), transparent 45%),
-                  radial-gradient(circle at top left, rgba(245, 158, 11, 0.10), transparent 40%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+/* What to have ready */
+.ready{background:var(--paper-deep)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7)}
+.cols h3{margin-bottom:var(--s4)}
+.cols li{border-top:2px solid var(--ink);padding-block:var(--s3) var(--s4)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:var(--s6)}}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+/* Work */
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s5);margin-bottom:var(--s8)}
+.reel video,.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--ink)}
+.reel figcaption{padding-top:var(--s3)}.reel b{display:block}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--s6) var(--s8);align-items:center}
+.case-copy{display:grid;gap:var(--s4)}.case-copy p{color:var(--ink-soft);max-width:32em}
+.map{display:grid;grid-template-columns:minmax(104px,.42fr) minmax(0,1fr);gap:6px}
+.map>b{display:flex;align-items:center;background:var(--ink);color:var(--on-ink);padding:var(--s4) var(--s5);font-size:clamp(1.125rem,.9rem + 1vw,1.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;font-variation-settings:"SHRP" 100}
+.map ul{display:grid;gap:6px}
+.map li{display:flex;align-items:center;min-height:60px;padding:8px 20px;background:var(--live-soft);font-weight:650;font-size:1.0625rem;line-height:1.2}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
 
-    .container {
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+/* Sign language, reviews */
+.sign{padding-block:var(--s7)}
+.sign .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s7);align-items:center}
+.sign h2{margin-bottom:var(--s3);font-size:clamp(1.6rem,1.2rem + 1.4vw,2.25rem)}.sign p{max-width:42em;color:var(--on-ink-soft)}
+@media(max-width:860px){.sign .wrap{grid-template-columns:minmax(0,1fr)}.sign .btn{justify-self:start}}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s7)}
+.quotes blockquote{font-size:1.5rem;line-height:1.3;letter-spacing:-.015em;font-weight:500}.quotes figcaption{margin-top:var(--s4)}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: #f8fafc;
-      color: #0f172a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      border: 2px solid var(--cyan);
-      flex-shrink: 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-mark.no-img .brand-fallback {
-      display: inline;
-    }
-
-    .brand-mark:not(.no-img) .brand-fallback {
-      display: none;
-    }
-
-    .brand-name {
-      font-size: 1.05rem;
-    }
-
-    .brand-tag {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      padding: 64px 0 44px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-sub {
-      margin: 0 0 24px;
-      max-width: 740px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .pillars-line {
-      margin: 0 0 24px;
-      color: var(--cyan);
-      font-weight: 600;
-      font-size: 0.96rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    section {
-      padding: 44px 0;
-    }
-
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 1.65rem;
-      letter-spacing: -0.015em;
-    }
-
-    .section-lead {
-      margin: 0 0 24px;
-      color: var(--subtle);
-      max-width: 740px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .asl-box {
-      margin-top: 20px;
-      background: linear-gradient(145deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .asl-box p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 680px;
-    }
-
-    .pill {
-      display: inline-block;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .collections-list {
-      margin: 12px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .collections-list li {
-      margin-bottom: 5px;
-    }
-
-    .design-slot {
-      border: 1px dashed rgba(34, 211, 238, 0.35);
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .design-slot img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .quote {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .author {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .role {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--subtle);
-      font-weight: 400;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-      align-items: start;
-    }
-
-    .contact-box {
-      background: linear-gradient(145deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
-    }
-
-    .field textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .channel-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .channel-list li {
-      margin-bottom: 10px;
-    }
-
-    .channel-list a {
-      color: var(--cyan);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      margin-top: 24px;
-      color: var(--subtle);
-      font-size: 0.88rem;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    @media (max-width: 640px) {
-      .nav-links {
-        gap: 10px;
-        font-size: 0.84rem;
-      }
-      .hero {
-        padding-top: 42px;
-      }
-    }
-  </style>
+/* Project form */
+.brief-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s7) var(--s8);align-items:start}
+.brief form{display:grid;gap:var(--s5)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.when{background:var(--paper-deep);padding:var(--s5);display:grid;gap:var(--s4)}
+.slip{position:sticky;top:104px;background:var(--live-soft);padding:var(--s6)}
+.slip h3{margin-bottom:var(--s4)}
+.slip pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;min-height:200px}
+.sent{background:var(--ink);color:var(--on-ink);padding:var(--s4) var(--s5)}
+.trap{position:absolute;left:-9999px}
+.contacts{display:grid;gap:var(--s2);margin-top:var(--s6)}.contacts a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media(max-width:860px){.brief-grid,.two{grid-template-columns:minmax(0,1fr)}.slip{position:static}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#top">
-        <span class="brand-mark" id="brand-logo-wrap">
-          <img src="./logo.jpg" alt="Petrossoft Digital logo" onerror="this.parentElement.classList.add('no-img');" />
-          <span class="brand-fallback" aria-hidden="true">PS</span>
-        </span>
-        <span>
-          <span class="brand-name">Petrossoft Digital</span>
-          <span class="brand-tag">Let's build something iconic</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#graphics">Graphics &amp; Flyers</a>
-        <a href="#work">Case Work</a>
-        <a href="./store-check.html">Site &amp; Social Check</a>
-        <a href="#contact">Start a Project</a>
-      </nav>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 -0.2 85.62 12.4"><path fill="currentColor" fill-rule="evenodd" d="M0 0L8.66025 0L8.66025 8L3.4641 8L3.4641 12L0 12ZM3.4641 2L3.4641 6L6.9282 4Z"/><path class="lg-s" d="M9.52628 0L16.4545 0L16.4545 2L12.9904 4L16.4545 6L16.4545 12L9.52628 12L9.52628 10L12.9904 8L9.52628 6Z"/><path fill="currentColor" fill-rule="evenodd" d="M55.93 7.14L55.60 7.12L55.29 7.08L54.76 6.99L54.56 6.94L54.28 6.86L54.01 6.75L53.84 6.68L53.84 4.92L54.06 5.08L54.28 5.19L54.60 5.32L54.95 5.43L55.31 5.52L55.60 5.57L55.96 5.61L56.24 5.61L56.52 5.59L56.70 5.55L56.91 5.47L57.04 5.39L57.13 5.29L57.17 5.22L57.20 5.14L57.20 5.02L57.17 4.87L57.12 4.77L57.04 4.68L56.93 4.60L56.84 4.54L56.52 4.42L55.55 4.14L55.24 4.03L55.09 3.97L54.83 3.84L54.59 3.70L54.48 3.62L54.30 3.45L54.14 3.27L54.01 3.08L53.91 2.87L53.87 2.76L53.80 2.54L53.76 2.31L53.75 1.99L53.78 1.69L53.84 1.47L53.92 1.26L54.06 1.00L54.20 0.82L54.41 0.59L54.66 0.39L54.86 0.26L55.09 0.15L55.42 0.02L55.68 -0.05L55.96 -0.10L56.25 -0.13L56.65 -0.14L57.02 -0.12L57.38 -0.09L57.71 -0.03L58.11 0.07L58.32 0.14L58.52 0.23L58.52 1.99L58.33 1.86L58.09 1.74L57.82 1.63L57.59 1.56L57.28 1.48L57.02 1.43L56.76 1.40L56.45 1.40L56.23 1.41L56.06 1.45L55.88 1.51L55.74 1.59L55.62 1.70L55.56 1.79L55.53 1.93L55.53 2.06L55.56 2.17L55.63 2.26L55.73 2.34L55.84 2.41L55.98 2.47L56.19 2.55L57.18 2.84L57.64 3.02L57.91 3.14L58.15 3.28L58.35 3.43L58.52 3.59L58.67 3.76L58.79 3.95L58.88 4.15L58.94 4.37L58.98 4.60L58.99 4.72L58.99 4.96L58.96 5.29L58.91 5.49L58.85 5.69L58.76 5.87L58.66 6.05L58.54 6.22L58.40 6.37L58.25 6.51L58.08 6.64L57.90 6.76L57.70 6.86L57.49 6.95L57.27 7.02L57.03 7.08L56.78 7.12L56.52 7.14L56.25 7.15ZM62.30 7.14L61.98 7.12L61.66 7.08L61.14 6.99L60.84 6.91L60.65 6.86L60.38 6.75L60.21 6.68L60.21 4.92L60.39 5.05L60.66 5.19L60.98 5.32L61.32 5.43L61.68 5.52L61.98 5.57L62.33 5.61L62.61 5.61L62.82 5.60L63.07 5.55L63.29 5.47L63.42 5.39L63.48 5.33L63.53 5.26L63.57 5.14L63.58 5.02L63.55 4.87L63.49 4.77L63.41 4.68L63.30 4.60L63.21 4.54L62.90 4.42L61.93 4.14L61.77 4.09L61.47 3.97L61.20 3.84L60.97 3.70L60.86 3.62L60.67 3.45L60.52 3.27L60.39 3.08L60.28 2.87L60.24 2.76L60.18 2.54L60.14 2.31L60.12 1.99L60.15 1.76L60.21 1.47L60.29 1.26L60.44 1.00L60.57 0.82L60.78 0.59L61.03 0.39L61.24 0.26L61.46 0.15L61.79 0.02L62.05 -0.05L62.33 -0.10L62.62 -0.13L63.02 -0.14L63.40 -0.12L63.75 -0.09L64.09 -0.03L64.48 0.07L64.70 0.14L64.90 0.23L64.90 1.99L64.70 1.86L64.47 1.74L64.20 1.63L63.97 1.56L63.66 1.48L63.40 1.43L63.14 1.40L62.83 1.40L62.60 1.41L62.44 1.45L62.26 1.51L62.11 1.59L62.00 1.70L61.94 1.79L61.90 1.93L61.90 2.06L61.94 2.17L62.00 2.26L62.08 2.33L62.21 2.41L62.35 2.47L62.56 2.55L63.55 2.84L64.02 3.02L64.28 3.14L64.52 3.28L64.73 3.43L64.90 3.59L65.04 3.76L65.16 3.95L65.25 4.15L65.32 4.37L65.36 4.60L65.37 4.72L65.37 4.96L65.33 5.29L65.29 5.49L65.22 5.69L65.14 5.87L65.03 6.05L64.91 6.22L64.78 6.37L64.62 6.51L64.46 6.64L64.27 6.76L64.08 6.86L63.86 6.95L63.64 7.02L63.40 7.08L63.16 7.12L62.90 7.14L62.62 7.15ZM23.08 0.01L23.33 0.03L23.68 0.10L24.02 0.19L24.33 0.33L24.52 0.43L24.78 0.62L25.01 0.84L25.20 1.09L25.31 1.27L25.44 1.57L25.50 1.78L25.55 2.12L25.56 2.49L25.52 2.85L25.45 3.17L25.37 3.37L25.28 3.56L25.17 3.74L25.05 3.90L24.90 4.05L24.75 4.18L24.57 4.30L24.38 4.41L24.17 4.50L23.95 4.58L23.71 4.64L23.46 4.68L23.20 4.72L22.77 4.73L21.76 4.73L21.76 7.00L19.92 7.00L19.92 0.00L22.82 0.00ZM22.93 3.19L23.07 3.17L23.19 3.14L23.36 3.08L23.45 3.02L23.53 2.95L23.63 2.82L23.67 2.72L23.70 2.60L23.72 2.47L23.72 2.32L23.69 2.12L23.65 2.01L23.59 1.91L23.53 1.83L23.39 1.73L23.24 1.66L23.06 1.60L22.79 1.57L21.76 1.57L21.76 3.20L22.71 3.20ZM28.36 1.59L28.36 2.70L31.03 2.70L31.03 4.15L28.36 4.15L28.36 5.39L31.80 5.39L31.43 7.00L26.52 7.00L26.52 0.00L31.57 0.00L31.57 1.59ZM37.78 0.00L37.78 1.68L35.94 1.68L35.94 7.00L34.09 7.00L34.09 1.68L32.08 1.68L32.44 0.00ZM41.85 0.01L42.22 0.04L42.57 0.11L42.78 0.18L42.99 0.25L43.27 0.40L43.52 0.57L43.66 0.70L43.79 0.84L43.96 1.07L44.09 1.34L44.16 1.53L44.20 1.73L44.23 1.94L44.24 2.16L44.23 2.33L44.21 2.56L44.16 2.79L44.08 2.99L43.98 3.18L43.87 3.36L43.74 3.52L43.60 3.67L43.43 3.79L43.26 3.91L43.02 4.04L42.83 4.11L44.64 7.00L42.46 7.00L41.03 4.51L40.52 4.51L40.52 7.00L38.68 7.00L38.68 0.00L41.59 0.00ZM41.60 3.04L41.86 2.99L42.02 2.93L42.12 2.87L42.20 2.81L42.29 2.68L42.34 2.58L42.37 2.47L42.38 2.35L42.38 2.21L42.35 2.03L42.32 1.92L42.27 1.83L42.20 1.75L42.08 1.65L41.93 1.58L41.76 1.53L41.48 1.50L40.52 1.50L40.52 3.05L41.38 3.05ZM48.37 7.12L47.99 7.06L47.63 6.96L47.29 6.82L46.96 6.66L46.66 6.47L46.38 6.26L46.21 6.10L46.05 5.93L45.83 5.66L45.70 5.46L45.58 5.26L45.42 4.94L45.30 4.60L45.22 4.25L45.16 3.88L45.15 3.50L45.16 3.12L45.22 2.75L45.30 2.39L45.42 2.05L45.58 1.73L45.76 1.43L45.97 1.15L46.21 0.89L46.47 0.66L46.76 0.46L47.07 0.28L47.40 0.12L47.75 0.00L48.12 -0.08L48.50 -0.13L48.90 -0.15L49.30 -0.13L49.68 -0.08L50.05 0.01L50.40 0.13L50.73 0.28L51.04 0.46L51.32 0.67L51.59 0.91L51.83 1.17L52.04 1.45L52.22 1.75L52.37 2.07L52.50 2.41L52.58 2.76L52.63 3.12L52.65 3.50L52.63 3.88L52.58 4.25L52.53 4.48L52.42 4.83L52.27 5.16L52.10 5.46L51.90 5.75L51.67 6.02L51.41 6.26L51.13 6.47L50.83 6.66L50.51 6.82L50.17 6.96L49.80 7.06L49.43 7.12L49.17 7.14L48.77 7.15ZM49.16 5.41L49.34 5.38L49.52 5.33L49.69 5.27L49.84 5.19L50.04 5.06L50.17 4.95L50.29 4.82L50.39 4.68L50.49 4.52L50.56 4.36L50.63 4.18L50.68 3.99L50.71 3.78L50.72 3.57L50.72 3.31L50.70 3.12L50.66 2.95L50.62 2.78L50.56 2.63L50.45 2.41L50.31 2.21L50.21 2.10L50.10 1.99L49.97 1.89L49.77 1.77L49.63 1.71L49.48 1.65L49.32 1.61L49.16 1.59L48.99 1.58L48.77 1.58L48.58 1.60L48.40 1.63L48.22 1.69L48.06 1.76L47.91 1.84L47.76 1.94L47.63 2.05L47.51 2.18L47.41 2.32L47.31 2.48L47.23 2.64L47.17 2.82L47.12 3.01L47.09 3.22L47.08 3.43L47.08 3.69L47.10 3.88L47.14 4.05L47.18 4.22L47.24 4.37L47.31 4.52L47.44 4.73L47.54 4.85L47.65 4.96L47.76 5.06L47.96 5.19L48.10 5.26L48.25 5.32L48.40 5.37L48.56 5.40L48.73 5.42L48.97 5.43ZM69.30 7.12L68.92 7.06L68.56 6.96L68.22 6.82L67.89 6.66L67.59 6.47L67.31 6.26L67.14 6.10L66.98 5.93L66.76 5.66L66.63 5.46L66.51 5.26L66.35 4.94L66.23 4.60L66.15 4.25L66.09 3.88L66.08 3.50L66.09 3.12L66.15 2.75L66.23 2.39L66.35 2.05L66.51 1.73L66.69 1.43L66.90 1.15L67.14 0.89L67.40 0.66L67.69 0.46L68.00 0.28L68.33 0.12L68.68 0.00L69.05 -0.08L69.43 -0.13L69.83 -0.15L70.23 -0.13L70.61 -0.08L70.98 0.01L71.33 0.13L71.66 0.28L71.97 0.46L72.25 0.67L72.52 0.91L72.76 1.17L72.97 1.45L73.15 1.75L73.30 2.07L73.43 2.41L73.51 2.76L73.56 3.12L73.58 3.50L73.56 3.88L73.51 4.25L73.43 4.60L73.35 4.83L73.20 5.16L73.03 5.46L72.83 5.75L72.60 6.02L72.34 6.26L72.06 6.47L71.76 6.66L71.44 6.82L71.10 6.96L70.73 7.06L70.36 7.12L70.10 7.14L69.70 7.15ZM70.09 5.41L70.27 5.38L70.45 5.33L70.62 5.27L70.77 5.19L70.97 5.06L71.10 4.95L71.22 4.82L71.32 4.68L71.42 4.52L71.49 4.36L71.56 4.18L71.61 3.99L71.64 3.78L71.65 3.57L71.65 3.31L71.63 3.12L71.59 2.95L71.55 2.78L71.49 2.63L71.38 2.41L71.24 2.21L71.14 2.10L71.03 1.99L70.90 1.89L70.70 1.77L70.56 1.71L70.41 1.65L70.25 1.61L70.09 1.59L69.92 1.58L69.70 1.58L69.51 1.60L69.33 1.63L69.15 1.69L68.99 1.76L68.84 1.84L68.69 1.94L68.56 2.05L68.44 2.18L68.34 2.32L68.24 2.48L68.16 2.64L68.10 2.82L68.05 3.01L68.02 3.22L68.01 3.43L68.01 3.69L68.03 3.88L68.07 4.05L68.11 4.22L68.17 4.37L68.24 4.52L68.33 4.66L68.42 4.79L68.52 4.90L68.69 5.06L68.89 5.19L69.03 5.26L69.18 5.32L69.33 5.37L69.49 5.40L69.66 5.42L69.90 5.43ZM76.53 1.68L76.53 2.94L79.08 2.94L79.08 4.54L76.53 4.54L76.53 7.00L74.69 7.00L74.69 0.00L79.39 0.00L79.39 1.68ZM85.52 0.00L85.52 1.68L83.69 1.68L83.69 7.00L81.84 7.00L81.84 1.68L79.82 1.68L80.19 0.00Z"/><path class="lg-d" fill="currentColor" fill-rule="evenodd" d="M20.99 9.00L21.21 9.02L21.42 9.06L21.61 9.13L21.73 9.19L21.89 9.30L22.04 9.42L22.13 9.51L22.24 9.66L22.33 9.84L22.38 9.96L22.44 10.15L22.46 10.29L22.47 10.50L22.46 10.72L22.42 10.92L22.38 11.06L22.32 11.20L22.25 11.33L22.17 11.44L22.07 11.55L21.93 11.68L21.81 11.76L21.69 11.83L21.55 11.89L21.30 11.96L21.03 12.00L19.92 12.00L19.92 9.00ZM20.94 11.41L21.17 11.38L21.36 11.30L21.46 11.24L21.53 11.19L21.64 11.07L21.70 10.97L21.74 10.89L21.79 10.71L21.80 10.57L21.80 10.45L21.78 10.23L21.72 10.08L21.62 9.91L21.49 9.78L21.36 9.70L21.21 9.64L21.05 9.60L20.92 9.59L20.55 9.59L20.55 11.41ZM24.29 12.00L23.66 12.00L23.66 9.00L24.29 9.00ZM26.99 12.06L26.83 12.04L26.66 12.00L26.51 11.96L26.31 11.87L26.13 11.77L26.01 11.68L25.90 11.58L25.80 11.46L25.71 11.34L25.63 11.20L25.57 11.06L25.52 10.90L25.49 10.74L25.48 10.56L25.48 10.39L25.50 10.22L25.54 10.06L25.59 9.90L25.65 9.76L25.73 9.63L25.82 9.51L25.92 9.40L26.03 9.29L26.16 9.21L26.29 9.13L26.43 9.06L26.58 9.01L26.74 8.97L26.90 8.95L27.07 8.94L27.26 8.94L27.44 8.96L27.72 9.02L27.94 9.11L27.94 9.71L27.76 9.62L27.61 9.57L27.44 9.53L27.23 9.51L27.04 9.51L26.86 9.54L26.70 9.59L26.56 9.66L26.45 9.74L26.35 9.85L26.26 9.97L26.19 10.12L26.15 10.29L26.13 10.47L26.14 10.66L26.17 10.81L26.23 10.98L26.32 11.13L26.44 11.26L26.54 11.33L26.62 11.38L26.78 11.45L27.01 11.50L27.27 11.51L27.48 11.48L27.64 11.43L27.64 10.84L26.94 10.84L27.07 10.33L28.20 10.33L28.20 11.81L28.08 11.87L27.95 11.93L27.64 12.01L27.30 12.06ZM30.17 12.00L29.53 12.00L29.53 9.00L30.17 9.00ZM31.33 9.00L33.53 9.00L33.53 9.58L32.72 9.58L32.72 12.00L32.08 12.00L32.08 9.58L31.20 9.58ZM36.59 12.00L36.36 11.36L35.22 11.36L34.99 12.00L34.29 12.00L35.43 9.00L36.15 9.00L37.31 12.00ZM36.20 10.82L35.78 9.70L35.36 10.82ZM38.97 11.42L40.27 11.42L40.15 12.00L38.34 12.00L38.34 9.00L38.97 9.00Z"/></symbol></svg>
 
-  <main id="top">
-    <div class="container">
-      <section class="hero">
-        <span class="eyebrow">Digital Portfolio &bull; Petrossoft Digital</span>
-        <p class="pillars-line">E-Commerce | Web Design, Dev &amp; Audit | Social Media Management | Creative Design | Marketing | Data Analysis | Tech</p>
-        <h1>Practical storefronts, responsive websites, sharp visuals, and structured digital systems built for growth.</h1>
-        <p class="hero-sub">
-          Petrossoft Digital helps brands and business owners turn ideas into organized storefronts,
-          clean web builds and fixes, consistent social presence, custom graphics and promotional materials,
-          clear growth campaigns, and data-informed decisions.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#contact">Start a Project</a>
-          <a class="btn btn-secondary" href="./store-check.html">Site &amp; Social Link Check</a>
-          <a class="btn btn-secondary" href="#graphics">View Design Work</a>
-        </div>
-      </section>
+<a class="skip" href="#services">Skip to services</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Petrossoft Digital, home"><svg viewBox="0 -0.2 85.62 12.4" aria-hidden="true"><use href="#logo"/></svg></a>
+  <button class="btn quiet menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="store-check/index.html">Link check</a><a href="#interpreter">Sign language</a>
+    <a class="btn" href="#brief">Start a project</a>
+  </nav>
+</div></header>
 
-      <section id="capabilities">
-        <h2 class="section-title">Core Capabilities</h2>
-        <p class="section-lead">
-          Connected digital and creative disciplines focused on clarity, usability, and real business execution.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill">01 &bull; E-Commerce</span>
-            <h3>Store Setup &amp; Merchandising</h3>
-            <p>
-              Shopify storefront structure, clean product listings, logical collections, pricing clarity,
-              and customer-ready browsing flows.
-            </p>
-          </article>
+<main id="top">
+<section class="hero on-ink"><div class="wrap">
+  <div class="hero-copy">
+    <h1>Your product, filmed without a film crew.</h1>
+    <p class="lead">Petrossoft Digital makes AI product commercials, 3D miniature video ads, and the websites they send buyers to.</p>
+    <div class="row"><a class="btn live" href="#brief">Start a project</a><a class="btn quiet" href="#services">See the services</a></div>
+  </div>
+  <svg class="set" viewBox="-11.6 -9.1 23.2 23.2" role="img" aria-label="Illustration of a miniature film set: a tiny crew with lights, a ladder and a camera on rails films a giant bottle"><path fill="#12386b" d="M0.00 0.00L11.26 6.50L0.00 13.00L-11.26 6.50Z"/><path fill="#0b2a55" d="M-11.26 6.50L0.00 13.00L0.00 13.70L-11.26 7.20Z"/><path fill="#072044" d="M11.26 6.50L0.00 13.00L0.00 13.70L11.26 7.20Z"/><path fill="#0aa0c2" d="M0.00 0.00L9.53 5.50L9.53 -2.90L0.00 -8.40Z"/><path fill="#00b4d7" d="M0.00 0.00L-9.53 5.50L-9.53 -2.90L0.00 -8.40Z"/><path fill="#c9ecf6" d="M0.00 -8.65L9.74 -3.03L9.53 -2.90L-0.22 -8.53Z"/><path fill="#8fd6ea" d="M-0.22 -8.53L9.53 -2.90L9.53 -2.90L-0.22 -8.53Z"/><path fill="#58bfdb" d="M9.74 -3.03L9.53 -2.90L9.53 -2.90L9.74 -3.03Z"/><path fill="#2cc4e2" d="M0.00 0.00L9.53 5.50L0.00 11.00L-9.53 5.50Z"/><path d="M6.84 4.85L6.84 -0.35" stroke="#8fb0cf" stroke-width="0.09" stroke-linecap="square" fill="none"/><path d="M6.84 4.40L7.27 5.10" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path d="M6.84 4.40L6.19 4.83" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path d="M6.84 4.40L7.27 4.60" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path fill="#0a2a55" d="M6.24 -2.00L7.62 -1.20L7.40 -1.08L6.02 -1.88Z"/><path fill="#06203f" d="M6.02 -1.88L7.40 -1.08L7.40 0.22L6.02 -0.58Z"/><path fill="#041730" d="M7.62 -1.20L7.40 -1.08L7.40 0.22L7.62 0.10Z"/><path fill="#eafaff" d="M6.11 -0.62L7.32 0.08L7.32 -1.03L6.11 -1.72Z"/><path d="M-1.73 2.20L-1.73 -2.40" stroke="#8fb0cf" stroke-width="0.09" stroke-linecap="square" fill="none"/><path d="M-1.73 1.75L-1.30 2.45" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path d="M-1.73 1.75L-2.38 2.18" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path d="M-1.73 1.75L-1.30 1.95" stroke="#8fb0cf" stroke-width="0.07" stroke-linecap="square" fill="none"/><path fill="#0a2a55" d="M-1.13 -4.05L-0.91 -3.92L-2.29 -3.12L-2.51 -3.25Z"/><path fill="#06203f" d="M-2.51 -3.25L-2.29 -3.12L-2.29 -1.83L-2.51 -1.95Z"/><path fill="#041730" d="M-0.91 -3.92L-2.29 -3.12L-2.29 -1.83L-0.91 -2.62Z"/><path fill="#eafaff" d="M-1.00 -2.67L-2.21 -1.97L-2.21 -3.07L-1.00 -3.77Z"/><path fill="#ffffff" d="M0.00 2.00L4.33 4.50L0.00 7.00L-4.33 4.50Z"/><path fill="#d3e7f2" d="M-4.33 4.50L0.00 7.00L0.00 7.60L-4.33 5.10Z"/><path fill="#a3c8de" d="M4.33 4.50L0.00 7.00L0.00 7.60L4.33 5.10Z"/><path fill="#ffffff" d="M0.00 -1.80L2.94 -0.10L0.00 1.60L-2.94 -0.10Z"/><path fill="#d3e7f2" d="M-2.94 -0.10L0.00 1.60L0.00 6.20L-2.94 4.50Z"/><path fill="#a3c8de" d="M2.94 -0.10L0.00 1.60L0.00 6.20L2.94 4.50Z"/><path fill="#041e41" d="M-2.94 3.60L0.00 5.30L0.00 2.50L-2.94 0.80Z"/><path fill="#03152f" d="M2.94 3.60L0.00 5.30L0.00 2.50L2.94 0.80Z"/><path fill="#00b4d7" d="M-2.12 3.52L-2.12 1.82L-0.74 3.48Z"/><path fill="#4fd3ec" d="M0.00 -1.40L1.39 -0.60L0.00 0.20L-1.39 -0.60Z"/><path fill="#00b4d7" d="M-1.39 -0.60L0.00 0.20L0.00 0.70L-1.39 -0.10Z"/><path fill="#0088aa" d="M1.39 -0.60L0.00 0.20L0.00 0.70L1.39 -0.10Z"/><path fill="#1a4a85" d="M0.00 -3.00L1.91 -1.90L0.00 -0.80L-1.91 -1.90Z"/><path fill="#0f3565" d="M-1.91 -1.90L0.00 -0.80L0.00 0.50L-1.91 -0.60Z"/><path fill="#0a274e" d="M1.91 -1.90L0.00 -0.80L0.00 0.50L1.91 -0.60Z"/><path d="M2.49 4.94L2.49 0.34" stroke="#ffffff" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M1.93 5.27L1.93 0.67" stroke="#ffffff" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M2.49 4.64L1.93 4.96" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 4.22L1.93 4.54" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 3.80L1.93 4.12" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 3.38L1.93 3.71" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 2.96L1.93 3.29" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 2.54L1.93 2.87" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 2.12L1.93 2.45" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 1.70L1.93 2.03" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 1.28L1.93 1.61" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 0.86L1.93 1.19" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path d="M2.49 0.44L1.93 0.76" stroke="#ffffff" stroke-width="0.08" stroke-linecap="square" fill="none"/><path fill="#0a2a55" d="M2.42 1.85L2.56 1.93L2.42 2.01L2.29 1.93Z"/><path fill="#06203f" d="M2.29 1.93L2.42 2.01L2.42 2.51L2.29 2.43Z"/><path fill="#041730" d="M2.56 1.93L2.42 2.01L2.42 2.51L2.56 2.43Z"/><path fill="#0a2a55" d="M2.60 1.95L2.74 2.03L2.60 2.11L2.46 2.03Z"/><path fill="#06203f" d="M2.46 2.03L2.60 2.11L2.60 2.61L2.46 2.53Z"/><path fill="#041730" d="M2.74 2.03L2.60 2.11L2.60 2.61L2.74 2.53Z"/><path fill="#ffffff" d="M2.43 1.27L2.80 1.47L2.57 1.61L2.21 1.39Z"/><path fill="#d3e7f2" d="M2.21 1.39L2.57 1.61L2.57 2.16L2.21 1.94Z"/><path fill="#a3c8de" d="M2.80 1.47L2.57 1.61L2.57 2.16L2.80 2.02Z"/><circle cx="2.50" cy="1.21" r=".19" fill="#7a4a2e"/><path d="M2.60 1.60L2.86 0.45" stroke="#ffffff" stroke-width="0.1" stroke-linecap="square" fill="none"/><path fill="#0a2a55" d="M-5.80 4.35L-5.66 4.43L-5.80 4.51L-5.94 4.43Z"/><path fill="#06203f" d="M-5.94 4.43L-5.80 4.51L-5.80 5.01L-5.94 4.93Z"/><path fill="#041730" d="M-5.66 4.43L-5.80 4.51L-5.80 5.01L-5.66 4.93Z"/><path fill="#0a2a55" d="M-5.63 4.45L-5.49 4.53L-5.63 4.61L-5.77 4.53Z"/><path fill="#06203f" d="M-5.77 4.53L-5.63 4.61L-5.63 5.11L-5.77 5.03Z"/><path fill="#041730" d="M-5.49 4.53L-5.63 4.61L-5.63 5.11L-5.49 5.03Z"/><path fill="#ffffff" d="M-5.79 3.77L-5.43 3.98L-5.66 4.11L-6.02 3.90Z"/><path fill="#d3e7f2" d="M-6.02 3.90L-5.66 4.11L-5.66 4.66L-6.02 4.45Z"/><path fill="#a3c8de" d="M-5.43 3.98L-5.66 4.11L-5.66 4.66L-5.43 4.53Z"/><circle cx="-5.72" cy="3.70" r=".19" fill="#7a4a2e"/><path d="M-5.63 4.10L-6.15 4.15" stroke="#ffffff" stroke-width="0.1" stroke-linecap="square" fill="none"/><path fill="#1a4a85" d="M6.15 5.05L6.93 5.50L6.15 5.95L5.37 5.50Z"/><path fill="#0f3565" d="M5.37 5.50L6.15 5.95L6.15 6.65L5.37 6.20Z"/><path fill="#0a274e" d="M6.93 5.50L6.15 5.95L6.15 6.65L6.93 6.20Z"/><path fill="#c9ecf6" d="M6.15 4.75L6.67 5.05L6.15 5.35L5.63 5.05Z"/><path fill="#8fd6ea" d="M5.63 5.05L6.15 5.35L6.15 5.80L5.63 5.50Z"/><path fill="#58bfdb" d="M6.67 5.05L6.15 5.35L6.15 5.80L6.67 5.50Z"/><path fill="#0a2a55" d="M4.59 5.15L4.73 5.23L4.59 5.31L4.45 5.23Z"/><path fill="#06203f" d="M4.45 5.23L4.59 5.31L4.59 5.81L4.45 5.73Z"/><path fill="#041730" d="M4.73 5.23L4.59 5.31L4.59 5.81L4.73 5.73Z"/><path fill="#0a2a55" d="M4.76 5.25L4.90 5.33L4.76 5.41L4.62 5.33Z"/><path fill="#06203f" d="M4.62 5.33L4.76 5.41L4.76 5.91L4.62 5.83Z"/><path fill="#041730" d="M4.90 5.33L4.76 5.41L4.76 5.91L4.90 5.83Z"/><path fill="#1a4a85" d="M4.60 4.57L4.96 4.78L4.74 4.91L4.37 4.70Z"/><path fill="#0f3565" d="M4.37 4.70L4.74 4.91L4.74 5.46L4.37 5.25Z"/><path fill="#0a274e" d="M4.96 4.78L4.74 4.91L4.74 5.46L4.96 5.33Z"/><circle cx="4.67" cy="4.50" r=".19" fill="#7a4a2e"/><path d="M4.76 4.90L3.64 4.20" stroke="#1a4a85" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-1.73 7.57L-5.28 9.62" stroke="#e9f8fd" stroke-width="0.12" stroke-linecap="square" fill="none"/><path d="M-0.78 8.12L-4.33 10.17" stroke="#e9f8fd" stroke-width="0.12" stroke-linecap="square" fill="none"/><path d="M-2.04 7.61L-0.82 8.30" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-2.64 7.96L-1.43 8.66" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-3.25 8.30L-2.04 9.00" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-3.85 8.66L-2.64 9.36" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-4.46 9.01L-3.25 9.71" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path d="M-5.07 9.36L-3.85 10.05" stroke="#7fb7d0" stroke-width="0.1" stroke-linecap="square" fill="none"/><path fill="#1a4a85" d="M-8.49 5.70L-7.45 6.30L-8.31 6.80L-9.35 6.20Z"/><path fill="#0f3565" d="M-9.35 6.20L-8.31 6.80L-8.31 7.60L-9.35 7.00Z"/><path fill="#0a274e" d="M-7.45 6.30L-8.31 6.80L-8.31 7.60L-7.45 7.10Z"/><path fill="#ffffff" d="M-8.31 5.50L-7.71 5.85L-8.23 6.15L-8.83 5.80Z"/><path fill="#d3e7f2" d="M-8.83 5.80L-8.23 6.15L-8.23 6.65L-8.83 6.30Z"/><path fill="#a3c8de" d="M-7.71 5.85L-8.23 6.15L-8.23 6.65L-7.71 6.35Z"/><path fill="#1a4a85" d="M5.80 7.05L6.75 7.60L5.37 8.40L4.42 7.85Z"/><path fill="#0f3565" d="M4.42 7.85L5.37 8.40L5.37 9.30L4.42 8.75Z"/><path fill="#0a274e" d="M6.75 7.60L5.37 8.40L5.37 9.30L6.75 8.50Z"/><path fill="#0a2a55" d="M5.63 6.50L5.73 6.56L4.87 7.06L4.76 7.00Z"/><path fill="#06203f" d="M4.76 7.00L4.87 7.06L4.87 7.81L4.76 7.75Z"/><path fill="#041730" d="M5.73 6.56L4.87 7.06L4.87 7.81L5.73 7.31Z"/><path fill="#00b4d7" d="M5.65 7.26L4.95 7.66L4.95 7.11L5.65 6.71Z"/><path fill="#4fd3ec" d="M-7.36 7.00L-6.67 7.40L-7.36 7.80L-8.05 7.40Z"/><path fill="#00b4d7" d="M-8.05 7.40L-7.36 7.80L-7.36 8.35L-8.05 7.95Z"/><path fill="#0088aa" d="M-6.67 7.40L-7.36 7.80L-7.36 8.35L-6.67 7.95Z"/><path fill="#0a2a55" d="M4.85 8.90L4.99 8.98L4.85 9.06L4.71 8.98Z"/><path fill="#06203f" d="M4.71 8.98L4.85 9.06L4.85 9.56L4.71 9.48Z"/><path fill="#041730" d="M4.99 8.98L4.85 9.06L4.85 9.56L4.99 9.48Z"/><path fill="#0a2a55" d="M5.02 9.00L5.16 9.08L5.02 9.16L4.88 9.08Z"/><path fill="#06203f" d="M4.88 9.08L5.02 9.16L5.02 9.66L4.88 9.58Z"/><path fill="#041730" d="M5.16 9.08L5.02 9.16L5.02 9.66L5.16 9.58Z"/><path fill="#4fd3ec" d="M4.86 8.31L5.22 8.52L5.00 8.65L4.63 8.44Z"/><path fill="#00b4d7" d="M4.63 8.44L5.00 8.65L5.00 9.21L4.63 8.99Z"/><path fill="#0088aa" d="M5.22 8.52L5.00 8.65L5.00 9.21L5.22 9.07Z"/><circle cx="4.93" cy="8.26" r=".19" fill="#7a4a2e"/><g class="dolly"><path fill="#ffffff" d="M-3.20 7.93L-1.91 8.68L-3.12 9.38L-4.42 8.63Z"/><path fill="#d3e7f2" d="M-4.42 8.63L-3.12 9.38L-3.12 9.60L-4.42 8.85Z"/><path fill="#a3c8de" d="M-1.91 8.68L-3.12 9.38L-3.12 9.60L-1.91 8.90Z"/><path d="M-3.16 8.68L-3.16 7.63" stroke="#ffffff" stroke-width="0.16" stroke-linecap="square" fill="none"/><path fill="#0a2a55" d="M-3.12 6.63L-2.51 6.98L-3.46 7.53L-4.07 7.18Z"/><path fill="#06203f" d="M-4.07 7.18L-3.46 7.53L-3.46 8.15L-4.07 7.80Z"/><path fill="#041730" d="M-2.51 6.98L-3.46 7.53L-3.46 8.15L-2.51 7.60Z"/><path fill="#c9ecf6" d="M-2.68 6.65L-2.34 6.85L-2.64 7.03L-2.99 6.83Z"/><path fill="#8fd6ea" d="M-2.99 6.83L-2.64 7.03L-2.64 7.42L-2.99 7.23Z"/><path fill="#58bfdb" d="M-2.34 6.85L-2.64 7.03L-2.64 7.42L-2.34 7.25Z"/><path fill="#1a4a85" d="M-3.16 6.59L-2.81 6.79L-3.33 7.09L-3.68 6.88Z"/><path fill="#0f3565" d="M-3.68 6.88L-3.33 7.09L-3.33 7.31L-3.68 7.10Z"/><path fill="#0a274e" d="M-2.81 6.79L-3.33 7.09L-3.33 7.31L-2.81 7.00Z"/><path fill="#0a2a55" d="M-4.11 8.88L-3.98 8.96L-4.11 9.04L-4.25 8.96Z"/><path fill="#06203f" d="M-4.25 8.96L-4.11 9.04L-4.11 9.54L-4.25 9.46Z"/><path fill="#041730" d="M-3.98 8.96L-4.11 9.04L-4.11 9.54L-3.98 9.46Z"/><path fill="#0a2a55" d="M-3.94 8.97L-3.80 9.05L-3.94 9.13L-4.08 9.05Z"/><path fill="#06203f" d="M-4.08 9.05L-3.94 9.13L-3.94 9.63L-4.08 9.55Z"/><path fill="#041730" d="M-3.80 9.05L-3.94 9.13L-3.94 9.63L-3.80 9.55Z"/><path fill="#4fd3ec" d="M-4.10 8.29L-3.74 8.50L-3.97 8.63L-4.33 8.42Z"/><path fill="#00b4d7" d="M-4.33 8.42L-3.97 8.63L-3.97 9.18L-4.33 8.97Z"/><path fill="#0088aa" d="M-3.74 8.50L-3.97 8.63L-3.97 9.18L-3.74 9.05Z"/><circle cx="-4.04" cy="8.23" r=".19" fill="#7a4a2e"/><path d="M-3.94 8.62L-3.68 7.68" stroke="#4fd3ec" stroke-width="0.1" stroke-linecap="square" fill="none"/></g><path fill="#0a2a55" d="M-0.43 9.15L-0.29 9.23L-0.43 9.31L-0.57 9.23Z"/><path fill="#06203f" d="M-0.57 9.23L-0.43 9.31L-0.43 9.81L-0.57 9.73Z"/><path fill="#041730" d="M-0.29 9.23L-0.43 9.31L-0.43 9.81L-0.29 9.73Z"/><path fill="#0a2a55" d="M-0.26 9.25L-0.12 9.33L-0.26 9.41L-0.40 9.33Z"/><path fill="#06203f" d="M-0.40 9.33L-0.26 9.41L-0.26 9.91L-0.40 9.83Z"/><path fill="#041730" d="M-0.12 9.33L-0.26 9.41L-0.26 9.91L-0.12 9.83Z"/><path fill="#1a4a85" d="M-0.42 8.57L-0.06 8.78L-0.29 8.91L-0.65 8.70Z"/><path fill="#0f3565" d="M-0.65 8.70L-0.29 8.91L-0.29 9.46L-0.65 9.25Z"/><path fill="#0a274e" d="M-0.06 8.78L-0.29 8.91L-0.29 9.46L-0.06 9.33Z"/><circle cx="-0.36" cy="8.51" r=".19" fill="#7a4a2e"/><path d="M-0.26 8.90L-1.30 8.50" stroke="#1a4a85" stroke-width="0.1" stroke-linecap="square" fill="none"/><path fill="#ffffff" d="M-1.73 8.00L-1.00 8.43L-1.07 8.46L-1.80 8.04Z"/><path fill="#d3e7f2" d="M-1.80 8.04L-1.07 8.46L-1.07 9.02L-1.80 8.59Z"/><path fill="#a3c8de" d="M-1.00 8.43L-1.07 8.46L-1.07 9.02L-1.00 8.98Z"/><path fill="#0a2a55" d="M-1.73 7.84L-1.00 8.27L-1.07 8.30L-1.80 7.88Z"/><path fill="#06203f" d="M-1.80 7.88L-1.07 8.30L-1.07 8.46L-1.80 8.04Z"/><path fill="#041730" d="M-1.00 8.27L-1.07 8.30L-1.07 8.46L-1.00 8.43Z"/><path fill="#ffffff" d="M1.13 8.65L1.26 8.72L1.13 8.80L1.00 8.72Z"/><path fill="#d3e7f2" d="M1.00 8.72L1.13 8.80L1.13 9.70L1.00 9.62Z"/><path fill="#a3c8de" d="M1.26 8.72L1.13 8.80L1.13 9.70L1.26 9.62Z"/><path fill="#ffffff" d="M1.73 9.00L1.86 9.08L1.73 9.15L1.60 9.08Z"/><path fill="#d3e7f2" d="M1.60 9.08L1.73 9.15L1.73 10.05L1.60 9.98Z"/><path fill="#a3c8de" d="M1.86 9.08L1.73 9.15L1.73 10.05L1.86 9.98Z"/><path fill="#ffffff" d="M0.61 9.25L0.74 9.33L0.61 9.40L0.48 9.33Z"/><path fill="#d3e7f2" d="M0.48 9.33L0.61 9.40L0.61 10.00L0.48 9.93Z"/><path fill="#a3c8de" d="M0.74 9.33L0.61 9.40L0.61 10.00L0.74 9.93Z"/><path fill="#ffffff" d="M1.21 9.60L1.34 9.68L1.21 9.75L1.08 9.68Z"/><path fill="#d3e7f2" d="M1.08 9.68L1.21 9.75L1.21 10.35L1.08 10.28Z"/><path fill="#a3c8de" d="M1.34 9.68L1.21 9.75L1.21 10.35L1.34 10.28Z"/><path fill="#1a4a85" d="M1.13 8.83L1.95 9.30L1.26 9.71L0.43 9.23Z"/><path fill="#0f3565" d="M0.43 9.23L1.26 9.71L1.26 9.82L0.43 9.35Z"/><path fill="#0a274e" d="M1.95 9.30L1.26 9.71L1.26 9.82L1.95 9.42Z"/><path fill="#1a4a85" d="M1.17 8.08L1.99 8.55L1.89 8.61L1.07 8.13Z"/><path fill="#0f3565" d="M1.07 8.13L1.89 8.61L1.89 9.06L1.07 8.59Z"/><path fill="#0a274e" d="M1.99 8.55L1.89 8.61L1.89 9.06L1.99 9.00Z"/><path fill="#0a2a55" d="M2.86 9.45L3.00 9.53L2.86 9.61L2.72 9.53Z"/><path fill="#06203f" d="M2.72 9.53L2.86 9.61L2.86 10.11L2.72 10.03Z"/><path fill="#041730" d="M3.00 9.53L2.86 9.61L2.86 10.11L3.00 10.03Z"/><path fill="#0a2a55" d="M3.03 9.55L3.17 9.63L3.03 9.71L2.89 9.63Z"/><path fill="#06203f" d="M2.89 9.63L3.03 9.71L3.03 10.21L2.89 10.13Z"/><path fill="#041730" d="M3.17 9.63L3.03 9.71L3.03 10.21L3.17 10.13Z"/><path fill="#ffffff" d="M2.87 8.87L3.23 9.07L3.01 9.21L2.64 9.00Z"/><path fill="#d3e7f2" d="M2.64 9.00L3.01 9.21L3.01 9.76L2.64 9.55Z"/><path fill="#a3c8de" d="M3.23 9.07L3.01 9.21L3.01 9.76L3.23 9.62Z"/><circle cx="2.94" cy="8.81" r=".19" fill="#7a4a2e"/><path d="M3.03 9.20L1.91 8.90" stroke="#ffffff" stroke-width="0.1" stroke-linecap="square" fill="none"/></svg>
+</div></section>
 
-          <article class="card">
-            <span class="pill">02 &bull; Web Design, Dev &amp; Audit</span>
-            <h3>Websites, Front-End Dev &amp; Fixes</h3>
-            <p>
-              Responsive HTML/CSS/JS websites, landing pages, site fault audits, layout repairs, and
-              broken-link fixes across mobile and desktop.
-            </p>
-          </article>
+<section class="check" id="check"><div class="wrap">
+  <div><h2>Is your page ready for the traffic?</h2><p>Check your website, store or social page before you pay for ads. You get a repair list in plain words.</p></div>
+  <form class="go" id="go" action="store-check/index.html" novalidate>
+    <div class="field"><label for="url">Your link</label><input id="url" type="text" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" placeholder="yourstore.com or instagram.com/yourpage" aria-describedby="url-err"></div>
+    <button class="btn" type="submit">Check this link</button>
+    <p class="err" id="url-err" role="alert" hidden></p>
+  </form>
+</div></section>
 
-          <article class="card">
-            <span class="pill">03 &bull; Social Media Management</span>
-            <h3>Content Flow, Visuals &amp; Page Polish</h3>
-            <p>
-              Consistent posting structure, custom graphics and promo visuals, short-form content angles,
-              and profile polish that turn followers into inquiries.
-            </p>
-          </article>
+<section class="section" id="services"><div class="wrap services">
+  <div class="side"><div class="head" style="margin:0"><h2>Three services, one launch</h2><p class="lead">Take one, or have the ad and the page it leads to made together.</p></div><svg class="trio" viewBox="0 0 16.454 12" aria-hidden="true"><path class="body" d="M0 0L8.66025 0L8.66025 8L3.4641 8L3.4641 12L0 12ZM9.52628 0H16.4545V12H9.52628Z"/><path class="cut" d="M3.4641 2L6.9282 4L3.4641 6Z"/><path class="cut" d="M16.4545 2L12.9904 4L16.4545 6Z"/><path class="cut" d="M9.52628 6L12.9904 8L9.52628 10Z"/></svg></div>
+  <ul class="svc" id="svc"></ul>
+</div></section>
 
-          <article class="card">
-            <span class="pill">04 &bull; Creative Design</span>
-            <h3>Flyers, Brochures &amp; Brand Graphics</h3>
-            <p>
-              Eye-catching promotional flyers, informative brochures, social visuals, and clean brand
-              layouts crafted for clear communication.
-            </p>
-          </article>
+<section class="section ready"><div class="wrap">
+  <div class="head"><h2>What to have ready</h2><p class="lead">With these in your first message, we can answer with a plan and a price instead of more questions.</p></div>
+  <div class="cols">
+    <div><h3>For an AI commercial</h3><ul><li>Clear photos of the product from the front, back and sides</li><li>One sentence on who buys it and why</li><li>Where the ad will run</li></ul></div>
+    <div><h3>For a miniature ad</h3><ul><li>The same product photos, plus its real size</li><li>The world you picture around it: a market, a street, a workshop</li><li>Any words or price that must appear on screen</li></ul></div>
+    <div><h3>For a website</h3><ul><li>Your current link, if there is one</li><li>What a visitor should do: order, book or message you</li><li>Your logo, prices and product list</li></ul></div>
+  </div>
+</div></section>
 
-          <article class="card">
-            <span class="pill">05 &bull; Marketing</span>
-            <h3>Campaigns &amp; Positioning</h3>
-            <p>
-              Audience-focused messaging, product angles, and launch structure built to attract the right
-              buyers and communicate value.
-            </p>
-          </article>
+<section class="section" id="work"><div class="wrap">
+  <div class="reel" id="reel" hidden></div>
+  <article class="case">
+    <div class="case-copy"><h2>A general store, sorted into five collections</h2>
+      <p>A Shopify store that sells across many categories gets hard to browse. We set the catalog up as five collections named for how people shop, so a buyer reaches a product group from the first menu.</p>
+      <p id="store-link" hidden></p></div>
+    <div class="map"><b>Shopify store</b><ul><li>Pet &amp; Lifestyle Essentials</li><li>Health, Wellness &amp; Self-Care</li><li>Travel &amp; Everyday Carry</li><li>Desk, Tech &amp; Workspace Gear</li><li>Home &amp; Kitchen Organization</li></ul></div>
+  </article>
+</div></section>
 
-          <article class="card">
-            <span class="pill">06 &bull; Data Analysis</span>
-            <h3>Insights &amp; Decision Support</h3>
-            <p>
-              Turning catalog metrics, platform comparisons, and performance numbers into practical choices
-              rather than guesswork.
-            </p>
-          </article>
+<section class="section" id="reviews" hidden><div class="wrap"><div class="head"><h2>What clients said</h2></div><div class="quotes" id="quotes"></div></div></section>
 
-          <article class="card">
-            <span class="pill">07 &bull; Tech</span>
-            <h3>Workflow &amp; Digital Execution</h3>
-            <p>
-              Clean code structure, GitHub Pages deployment, form integrations, and reliable setups that
-              scale without unnecessary complexity.
-            </p>
-          </article>
-        </div>
+<section class="sign on-ink" id="interpreter"><div class="wrap">
+  <div><h2>Need a sign language interpreter?</h2><p>We also interpret American Sign Language (ASL) and Nigerian Sign Language (NSL) for events, meetings and workshops. Send the date and place and we will confirm if it is open.</p></div>
+  <a class="btn live" href="#brief" id="book">Book an interpreter</a>
+</div></section>
 
-        <div class="asl-box" id="sign-language-booking">
-          <div>
-            <span class="pill" style="margin-bottom: 4px;">Sign Language Interpretation &bull; ASL &amp; NSL</span>
-            <h3 style="margin: 0; font-size: 1.08rem;">American Sign Language (ASL) &amp; Nigerian Sign Language (NSL)</h3>
-            <p>
-              Accessible sign language interpretation for events, meetings, workshops, and gatherings—available
-              for scheduled event bookings with clear date, format, and language details.
-            </p>
-          </div>
-          <a class="btn btn-secondary" href="#contact" id="book-interpreter-btn">Book Interpreter</a>
-        </div>
-      </section>
+<section class="section brief" id="brief"><div class="wrap">
+  <div class="head"><h2>Tell us what you are launching</h2><p class="lead">Fill this in and choose how to send it. The preview shows exactly what we will read.</p></div>
+  <div class="brief-grid">
+    <form id="brief-form" novalidate>
+      <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" aria-describedby="b-name-err"><p class="err" id="b-name-err" hidden></p></div>
+      <fieldset class="field"><legend style="margin-bottom:8px">What do you need?</legend><div class="choices" id="b-needs"></div></fieldset>
+      <div class="when" id="b-ad" hidden>
+        <div class="field"><label for="b-product">What is the product?</label><input id="b-product" placeholder="For example: shea body butter, 250 ml jar"></div>
+        <fieldset class="field"><legend style="margin-bottom:8px">Where will the ad run?</legend><div class="choices" id="b-where"></div></fieldset>
+      </div>
+      <div class="when" id="b-sign" hidden>
+        <fieldset class="field"><legend style="margin-bottom:8px">Which sign language?</legend><div class="choices">
+          <label class="choice"><input type="radio" name="lang" id="l-asl" value="ASL"><span>ASL</span></label><label class="choice"><input type="radio" name="lang" id="l-nsl" value="NSL"><span>NSL</span></label><label class="choice"><input type="radio" name="lang" id="l-ns" value="not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <div class="two"><div class="field"><label for="b-date">Event date</label><input id="b-date" type="date"></div><div class="field"><label for="b-place">Place, or “online”</label><input id="b-place"></div></div>
+      </div>
+      <div class="field"><label for="b-link">Link to your product, photos or website</label><input id="b-link" type="text" inputmode="url" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label for="b-note">Anything else?</label><textarea id="b-note" placeholder="Who buys it, what the ad should say, and your launch date" aria-describedby="b-note-err"></textarea><p class="err" id="b-note-err" hidden></p></div>
+      <fieldset class="field"><legend style="margin-bottom:8px">How do you want to send it?</legend><div class="choices" id="b-via"></div></fieldset>
+      <div class="field" id="b-mail-row" hidden><label for="b-mail">Your email address, for our reply</label><input id="b-mail" type="email" autocomplete="email" aria-describedby="b-mail-err"><p class="err" id="b-mail-err" hidden></p></div>
+      <div class="trap" aria-hidden="true"><label for="b-site">Leave this empty</label><input id="b-site" tabindex="-1" autocomplete="off"></div>
+      <div class="row"><button class="btn" type="submit" id="b-send">Open WhatsApp with this message</button><button class="btn quiet" type="button" id="b-copy">Copy message</button></div>
+      <p class="sent" id="b-status" role="status" hidden></p>
+    </form>
+    <div><aside class="slip" aria-label="Message preview"><h3>Your message</h3><pre id="b-preview"></pre></aside>
+      <div class="contacts" id="contacts"></div></div>
+  </div>
+</div></section>
+</main>
 
-      <section id="graphics">
-        <h2 class="section-title">Creative Design: Flyers, Brochures &amp; Graphics</h2>
-        <p class="section-lead">
-          Selected visual pieces and promotional deliverables designed and delivered for brands and campaigns.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <div class="design-slot">
-              <!-- Add your image when ready: <img src="./flyer-sample.jpg" alt="Promotional flyer design by Petrossoft Digital" /> -->
-              <strong>Sample Slot 01 &bull; Promotional Flyer</strong><br />
-              Ready for your flyer artwork image file.
-            </div>
-            <h3>Event &amp; Promo Flyers</h3>
-            <p>
-              Bold hierarchy, clear callouts, and mobile-friendly or print-ready layouts tailored to
-              promotions, announcements, and launches.
-            </p>
-          </article>
+<footer class="on-ink"><div class="wrap">
+  <p class="sign-off">Let’s build something iconic.</p>
+  <div class="foot"><a class="logo" href="#top" aria-label="Petrossoft Digital, back to top"><svg viewBox="0 -0.2 85.62 12.4" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Contact" id="foot-links"></nav></div>
+</div></footer>
+<div class="tray on-ink" id="tray"><div class="wrap"><svg class="trio" viewBox="0 0 16.454 12" aria-hidden="true"><path class="body" d="M0 0L8.66025 0L8.66025 8L3.4641 8L3.4641 12L0 12ZM9.52628 0H16.4545V12H9.52628Z"/><path class="cut" d="M3.4641 2L6.9282 4L3.4641 6Z"/><path class="cut" d="M16.4545 2L12.9904 4L16.4545 6Z"/><path class="cut" d="M9.52628 6L12.9904 8L9.52628 10Z"/></svg><p id="tray-text" aria-live="polite"></p><a class="btn live" href="#brief">Finish my message</a></div></div>
 
-          <article class="card">
-            <div class="design-slot">
-              <!-- Add your image when ready: <img src="./brochure-sample.jpg" alt="Brochure layout design by Petrossoft Digital" /> -->
-              <strong>Sample Slot 02 &bull; Brand &amp; Service Brochure</strong><br />
-              Ready for your brochure artwork image file.
-            </div>
-            <h3>Informational Brochures</h3>
-            <p>
-              Structured multi-section layouts that organize services, packages, and key details so
-              readers can scan and act quickly.
-            </p>
-          </article>
+<script src="assets/settings.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+/* ---------- Services: one triangle in the mark each ---------- */
+const SERVICES=[
+ ['ai','AI Product Commercials','A short ad built from photos of your product. We create the scenes, camera moves and lighting with AI, so nothing has to be shipped to a studio.'],
+ ['mini','3D Miniature Video Ads','Your product becomes the landmark in a tiny world, with small crews, streets and shops built around it. Made for Instagram, TikTok and WhatsApp Status.'],
+ ['web','Web Design & Development','The page your ad sends people to: light on mobile data, clear about price, with one obvious way to order. We also repair sites and stores you already have.']];
+const NAME=Object.fromEntries(SERVICES.map(s=>[s[0],s[1]])); NAME.sign='Sign language interpreter'; NAME.other='Something else';
+const picked=new Set(); let lastCheck='';
 
-          <article class="card">
-            <div class="design-slot">
-              <!-- Add your image when ready: <img src="./graphics-sample.jpg" alt="Custom brand graphic design by Petrossoft Digital" /> -->
-              <strong>Sample Slot 03 &bull; Custom Brand Graphics</strong><br />
-              Ready for your social or campaign graphic file.
-            </div>
-            <h3>Campaign &amp; Social Graphics</h3>
-            <p>
-              Consistent visual assets built around brand colors, clear typography, and strong focal
-              points across digital channels.
-            </p>
-          </article>
-        </div>
-      </section>
+$('svc').innerHTML=SERVICES.map(([id,n,d])=>`<li><input type="checkbox" id="s-${id}" data-s="${id}"><i class="node" aria-hidden="true"></i><label for="s-${id}"><b>${esc(n)}</b><p>${d}</p><span class="add" aria-hidden="true"></span></label></li>`).join('');
+$('b-needs').innerHTML=Object.entries(NAME).map(([id,n])=>`<label class="choice"><input type="checkbox" id="n-${id}" data-s="${id}"><span>${esc(n)}</span></label>`).join('');
+$('b-where').innerHTML=['Instagram','TikTok','Facebook','WhatsApp Status','My website','Not sure yet'].map((n,i)=>`<label class="choice"><input type="checkbox" name="where" id="w-${i}" value="${n}"><span>${n}</span></label>`).join('');
 
-      <section id="work">
-        <h2 class="section-title">E-Commerce, Web &amp; Data Analysis Case Work</h2>
-        <p class="section-lead">
-          Hands-on store architecture, web development, catalog organization, and supplier evaluation work.
-        </p>
-        <div class="grid-2">
-          <article class="card">
-            <span class="pill">Shopify Storefront &bull; Petrossoft Digital</span>
-            <h3>Multi-Collection Catalog Structure</h3>
-            <p>
-              Structured a general-niche Shopify storefront with clear navigation and five organized
-              collections so shoppers can browse without friction:
-            </p>
-            <ul class="collections-list">
-              <li>Pet &amp; Lifestyle Essentials</li>
-              <li>Health, Wellness &amp; Self-Care</li>
-              <li>Travel &amp; Everyday Carry</li>
-              <li>Desk, Tech &amp; Workspace Gear</li>
-              <li>Home &amp; Kitchen Organization</li>
-            </ul>
-          </article>
+function setPick(id,on){on?picked.add(id):picked.delete(id);sync()}
+function sync(){
+  document.querySelectorAll('[data-s]').forEach(e=>e.checked=picked.has(e.dataset.s));
+  document.querySelectorAll('.trio').forEach(m=>m.querySelectorAll('.cut').forEach((c,i)=>c.classList.toggle('in',picked.has(SERVICES[i][0]))));
+  $('b-ad').hidden=!(picked.has('ai')||picked.has('mini')); $('b-sign').hidden=!picked.has('sign');
+  $('tray-text').textContent=picked.size?`${picked.size} ${picked.size>1?'services':'service'} added`:'';
+  tray(); preview();
+}
+document.addEventListener('change',e=>{if(e.target.dataset?.s)setPick(e.target.dataset.s,e.target.checked)});
+$('book').addEventListener('click',()=>setPick('sign',true));
+let briefSeen=false;
+const tray=()=>$('tray').classList.toggle('up',picked.size>0&&!briefSeen);
+new IntersectionObserver(([x])=>{briefSeen=x.isIntersecting||x.boundingClientRect.top<0;tray()}).observe($('brief'));
 
-          <article class="card">
-            <span class="pill">Web Dev &amp; Data Analysis</span>
-            <h3>Responsive Web Portfolio &amp; Platform Evaluation</h3>
-            <p>
-              Developed and deployed the multi-page Petrossoft Digital web portfolio with interactive link-audit
-              tools and lead forms, alongside researching ten dropshipping platforms—DSers, Zendrop,
-              CJdropshipping, AutoDS, Spocket, Syncee, Printful, Printify, EPROLO, and HyperSKU.
-            </p>
-          </article>
-        </div>
-      </section>
+/* ---------- Link check: hands the link to store-check/index.html ---------- */
+$('go').addEventListener('submit',e=>{e.preventDefault();
+  const r=readUrl($('url').value); showErr('url',r.err||''); if(r.err){$('url').focus();return}
+  save('ps-link',{url:$('url').value.trim()}); location.href='store-check/index.html'});
 
-      <section id="reviews">
-        <h2 class="section-title">Customer &amp; Client Reviews</h2>
-        <p class="section-lead">
-          Feedback from web design, store setup, and design deliverables. Swap in your real client or
-          buyer quotes as you collect them, or open the <a href="./store-check.html" style="color: var(--cyan); text-decoration: underline;">Site &amp; Social Check page</a> to submit a link for audit.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill">Storefront &amp; Catalog Setup</span>
-            <p class="quote">
-              &ldquo;Clear collection structure and organized product presentation made browsing and
-              comparing options much easier.&rdquo;
-            </p>
-            <div class="author">
-              Store &amp; Merchandising Feedback
-              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</span>
-            </div>
-          </article>
+/* ---------- Project message ---------- */
+const EJ=SITE.emailjs||{},canSend=!!(EJ.serviceId&&EJ.templateId&&EJ.publicKey);
+const VIA=[...(canSend?[['send','Send from this page','Send message']]:[]),['wa','WhatsApp','Open WhatsApp with this message'],['mail','My email app','Open email with this message'],['ig','Instagram','Copy message and open Instagram']];
+$('b-via').innerHTML=VIA.map(([v,t],i)=>`<label class="choice"><input type="radio" name="via" id="v-${v}" value="${v}" ${i?'':'checked'}><span>${t}</span></label>`).join('');
+// Visitors from LinkedIn start on email. They can still choose WhatsApp.
+if(!canSend&&(new URLSearchParams(location.search).get('from')==='linkedin'||/(^|\.)(linkedin\.com|lnkd\.in)$/.test((()=>{try{return new URL(document.referrer).hostname}catch{return''}})())))$('v-mail').checked=true;
+const via=()=>document.querySelector('[name=via]:checked').value,val=i=>$(i).value.trim();
+function message(){
+  const L=['Hello Petrossoft Digital,'];
+  if(val('b-name'))L.push(`My name is ${val('b-name')}.`);
+  if(picked.size)L.push('',`I need: ${[...picked].map(x=>NAME[x]).join(', ')}.`);
+  if(!$('b-ad').hidden){const w=[...document.querySelectorAll('[name=where]:checked')].map(x=>x.value).join(', ');
+    if(val('b-product'))L.push(`Product: ${val('b-product')}`); if(w)L.push(`The ad will run on: ${w}`)}
+  if(picked.has('sign')){const l=document.querySelector('[name=lang]:checked')?.value,d=val('b-date');
+    if(l)L.push(`Language: ${l}`); if(d)L.push(`Date: ${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}`); if(val('b-place'))L.push(`Place: ${val('b-place')}`)}
+  if(val('b-note'))L.push('',val('b-note'));
+  if(lastCheck)L.push('',lastCheck); else if(val('b-link'))L.push('',`Link: ${val('b-link')}`);
+  if(via()==='send'&&val('b-mail'))L.push('',`Reply to: ${val('b-mail')}`);
+  return L.join('\n');
+}
+function preview(){$('b-preview').textContent=message()}
+const status=t=>{$('b-status').textContent=t;$('b-status').hidden=!t};
+function viaChange(){$('b-send').textContent=VIA.find(x=>x[0]===via())[2];$('b-mail-row').hidden=via()!=='send';status('');preview()}
+$('b-via').addEventListener('change',viaChange);
+$('brief-form').addEventListener('input',preview);
+$('b-link').addEventListener('input',()=>{lastCheck='';preview()});
+async function copy(){try{await navigator.clipboard.writeText(message());return true}catch{const r=document.createRange();r.selectNodeContents($('b-preview'));getSelection().removeAllRanges();getSelection().addRange(r);return false}}
+$('b-copy').addEventListener('click',async()=>status(await copy()?'Message copied.':'Your browser blocked copying. The message is selected, so press and hold it to copy.'));
 
-          <article class="card">
-            <span class="pill">Web Design, Dev &amp; Creative</span>
-            <p class="quote">
-              &ldquo;Clean visual hierarchy, mobile-friendly layout, and practical structure that kept key
-              details easy to read at a glance.&rdquo;
-            </p>
-            <div class="author">
-              Web &amp; Design Asset Feedback
-              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</span>
-            </div>
-          </article>
+/* EmailJS: one request, no extra script to download */
+async function sendEmail(text){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({service_id:EJ.serviceId,template_id:EJ.templateId,user_id:EJ.publicKey,template_params:{from_name:val('b-name'),reply_to:val('b-mail'),services:[...picked].map(x=>NAME[x]).join(', ')||'Not chosen',message:text}})});
+    return r.ok}catch{return false}finally{clearTimeout(t)}
+}
+let lastSent=0;
+$('brief-form').addEventListener('submit',async e=>{
+  e.preventDefault(); const v=via();
+  showErr('b-name',val('b-name')?'':'Add your name so we know who to reply to.');
+  showErr('b-note',val('b-note')||picked.size||lastCheck?'':'Pick a service above or write a line about what you need.');
+  showErr('b-mail',v!=='send'||/^\S+@\S+\.\S+$/.test(val('b-mail'))?'':'Add an email address we can reply to.');
+  const bad=['b-name','b-note','b-mail'].find(i=>$(i).getAttribute('aria-invalid')); if(bad){$(bad).focus();return}
+  const m=message();
+  if(v==='wa'){go(wa(m));status('WhatsApp is opening with your message. Press send there to reach us.')}
+  if(v==='mail'){go(`mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry from '+val('b-name'))}&body=${encodeURIComponent(m)}`,false);status(`Your email app is opening. If it does not, copy the message and send it to ${SITE.email}.`)}
+  if(v==='ig'){const c=copy();go(`https://ig.me/m/${SITE.instagram}`);status(await c?'Message copied. Paste it into the Instagram chat that is opening.':`Copy the message, then paste it to @${SITE.instagram} on Instagram.`)}
+  if(v==='send'){
+    if(Date.now()-lastSent<30000){status('That message was just sent. Wait 30 seconds to send another.');return}
+    const b=$('b-send');b.disabled=true;status('Sending your message.');
+    const ok=$('b-site').value?true:await sendEmail(m); b.disabled=false;
+    if(ok){lastSent=Date.now();status(`Message sent. We will reply to ${val('b-mail')}.`)}
+    else status('The message did not send. Choose WhatsApp above and it will open with the same words.')}
+});
 
-          <article class="card">
-            <span class="pill">Data Analysis &amp; Strategy</span>
-            <p class="quote">
-              &ldquo;Helpful side-by-side comparison and structured notes that made deciding on next steps
-              straightforward.&rdquo;
-            </p>
-            <div class="author">
-              Research &amp; Workflow Feedback
-              <span class="role">Starter Slot &bull; Replace with real client or buyer quote</sp
+/* ---------- Content from settings.js ---------- */
+if(SITE.storeUrl){$('store-link').hidden=false;$('store-link').innerHTML=`<a href="${esc(SITE.storeUrl)}" target="_blank" rel="noopener"><b>Visit the store</b></a>`}
+if(SITE.work.length){$('reel').hidden=false;$('reel').innerHTML=SITE.work.map(d=>`<figure>${/\.(mp4|webm|mov)$/i.test(d.file)?`<video src="${esc(d.file)}" ${d.poster?`poster="${esc(d.poster)}"`:''} controls playsinline preload="${d.poster?'none':'metadata'}" aria-label="${esc(d.title)}"></video>`:`<img src="${esc(d.file)}" alt="${esc(d.title)}: ${esc(d.note||'work by Petrossoft Digital')}" loading="lazy">`}<figcaption><b>${esc(d.title)}</b>${esc(d.note||'')}</figcaption></figure>`).join('')}
+if(SITE.reviews.length){$('reviews').hidden=false;$('quotes').innerHTML=SITE.reviews.map(r=>`<figure><blockquote>“${esc(r.quote)}”</blockquote><figcaption><b>${esc(r.name)}</b><br>${esc(r.role||'')}</figcaption></figure>`).join('')}
+{const d=new Date();$('b-date').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const sent=take('ps-report');
+if(sent){lastCheck=sent.text;$('b-link').value=sent.link;sent.services.forEach(s=>NAME[s]&&picked.add(s))}
+viaChange();sync();
+if(sent)addEventListener('load',()=>{$('brief').scrollIntoView();$('b-name').focus({preventScroll:true})});
+}
+</script>
+</body>
+</html>
+<!-- END OF FILE. If this line is missing on GitHub, the file was cut off. Upload it again instead of pasting. -->

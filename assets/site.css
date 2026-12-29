@@ -1,0 +1,127 @@
+/* Shared by every page. Change a color or size in part 1 and it changes everywhere. */
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/geologica@6.0.1/files/geologica-latin-shrp-normal.woff2") format("woff2")}
+
+/* ---------- 1. Tokens: every color, size and shape on the page comes from here ---------- */
+:root{
+  color-scheme:light;
+  /* Brand: locked */
+  --navy:#041e41; --cyan:#00b4d7; --white:#fff;
+  /* Roles. Everything below is a tint or shade of the three brand colors */
+  --paper:var(--white); --paper-deep:#e8f6fa;
+  --ink:var(--navy); --ink-soft:#42567a; --ink-line:#a9bcd2; --ink-hover:#0f3b72; --ink-press:#020f22;
+  --live:var(--cyan); --live-hover:#3fcbe6; --live-press:#22bfdd; --live-soft:#bdeaf4;
+  --on-ink:var(--white); --on-ink-soft:#b5c8e0; --on-ink-line:#5f7fa9; --on-ink-fill:#0d2f5c;
+  --fix:#b0001e;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+  --t-small:.875rem; --t-body:1rem; --t-lead:1.1875rem; --t-h3:1.375rem;
+  --t-h2:clamp(1.9rem,1.3rem + 2.5vw,3.25rem); --t-h1:clamp(2.75rem,1.4rem + 5.6vw,5.75rem);
+  /* Shape: square corners and one equilateral triangle, as in the logo */
+  --play:polygon(0 0,100% 50%,0 100%);
+  --stroke:3px; --node:18px; --tap:48px;
+  --fast:160ms; --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.6 Geologica,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+h1,h2,h3{line-height:1.04;letter-spacing:-.035em;font-weight:900;font-variation-settings:"SHRP" 100;text-wrap:balance}
+h1{font-size:var(--t-h1)} h2{font-size:var(--t-h2)} h3{font-size:var(--t-h3);letter-spacing:-.02em;line-height:1.15}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--live)}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.lead{font-size:var(--t-lead);line-height:1.45;color:var(--ink-soft);max-width:36em;text-wrap:pretty}
+.small{font-size:var(--t-small);color:var(--ink-soft)}
+.on-ink{background:var(--ink);color:var(--on-ink)}
+.on-ink .lead,.on-ink .small{color:var(--on-ink-soft)}
+.section{padding-block:var(--s9)}
+.head{display:grid;gap:var(--s4);margin-bottom:var(--s7)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--s4);top:-80px;background:var(--ink);color:var(--on-ink);padding:var(--s3) var(--s4);z-index:50}
+.skip:focus{top:var(--s3)}
+
+/* ---------- 3. Components ---------- */
+/* Button: a plain block. The main one carries the play triangle */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:var(--s3) var(--s5);border:0;cursor:pointer;
+  background:var(--ink);color:var(--on-ink);font-weight:650;line-height:1.2;text-decoration:none;text-align:center;
+  transition:background var(--fast)}
+.btn:not(.quiet)::after{content:"";flex:none;width:10px;height:11.5px;margin-left:4px;background:currentColor;clip-path:var(--play)}
+.btn:hover{background:var(--ink-hover)}
+.btn:active{background:var(--ink-press)}
+.btn.live{background:var(--live);color:var(--ink)} .btn.live:hover{background:var(--live-hover)} .btn.live:active{background:var(--live-press)}
+.on-ink .btn:focus-visible{outline-color:var(--on-ink)}
+.btn.quiet{background:var(--paper-deep);color:var(--ink)} .btn.quiet:hover{background:var(--live-soft)}
+.on-ink .btn.quiet{background:var(--on-ink-fill);color:var(--on-ink)} .on-ink .btn.quiet:hover{background:var(--on-ink-line)}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+
+/* Node: a hollow square is waiting, a cyan play triangle is chosen */
+.node{flex:none;width:var(--node);height:var(--node);border:3px solid currentColor;background:transparent}
+
+.field{display:grid;gap:var(--s2)}
+.field>label,.field>legend,.label{font-weight:650}
+.field input,.field select,.field textarea{width:100%;min-height:var(--tap);padding:var(--s3) var(--s4);border:2px solid var(--ink-soft);border-radius:0;background:var(--white);color:var(--ink);font-size:1.0625rem}
+.field textarea{min-height:132px;resize:vertical;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:#5b6c8a;opacity:1}
+.field [aria-invalid=true]{border-color:var(--fix)}
+.err{color:var(--fix);font-weight:600;font-size:var(--t-small)}
+.on-ink .err{color:#ffb4ab}
+
+.choices{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.choice{position:relative;display:inline-flex}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 12px;border:2px solid var(--ink-line);background:var(--white);color:var(--ink);font-weight:500;line-height:1.2;transition:background var(--fast)}
+.choice span::before{content:"";flex:none;width:14px;height:14px;border:3px solid var(--ink)}
+.choice input:hover+span{border-color:var(--ink)}
+.choice input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
+.choice input:checked+span::before,.on-ink .choice input:checked+span::before{background:var(--live);border:0;clip-path:var(--play)}
+.choice input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink .choice input:focus-visible+span{outline-color:var(--live)}
+.on-ink .choice span{background:transparent;color:var(--on-ink);border-color:var(--on-ink-line)}
+.on-ink .choice span::before{border-color:var(--on-ink)}
+.on-ink .choice input:hover+span{border-color:var(--on-ink)}
+.on-ink .choice input:checked+span{background:var(--on-ink);color:var(--ink);border-color:var(--on-ink)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 4. Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);}
+.top .wrap{display:flex;align-items:center;gap:var(--s5);min-height:72px}
+.logo{display:flex;align-items:center;min-height:48px;gap:10px;color:inherit;margin-right:auto}
+.logo svg{height:40px;width:auto;display:block}
+.lg-s{fill:var(--cyan)}.lg-d{fill:var(--digital,currentColor)}.on-ink{--digital:var(--cyan)}
+.nav{display:flex;align-items:center;gap:var(--s2)}
+.nav a:not(.btn){padding:12px;text-decoration:none;font-weight:500}
+.nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--ink)}
+.menu{display:none}
+@media(max-width:860px){
+  .js .menu{display:inline-flex}
+  .js .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:2px solid var(--ink);padding:var(--s3) 20px var(--s5);flex-direction:column;align-items:stretch}
+  .js .nav.open{display:flex}
+  .nav a:not(.btn){font-size:1.25rem;border-bottom:1px solid var(--ink-line);padding:14px 0}
+  .nav .btn{margin-top:var(--s3)}
+}
+
+/* ---------- 5. Footer ---------- */
+footer{padding-block:var(--s8) var(--s8)}
+footer .wrap{display:grid;gap:var(--s6)}
+.sign-off{font-size:var(--t-h1);font-weight:900;letter-spacing:-.04em;line-height:1;font-variation-settings:"SHRP" 100;max-width:9em;text-wrap:balance;color:var(--white)}
+.foot{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:end;justify-content:space-between}
+.foot .logo svg{height:58px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 var(--s5)}.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--ink);color:var(--on-ink);border-top:var(--stroke) solid var(--live);transform:translateY(110%);visibility:hidden;transition:transform 260ms var(--ease),visibility 260ms}
+.tray.up{transform:none;visibility:visible}
+.tray .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-block:var(--s3)}
+.tray p{font-weight:650;line-height:1.25;margin-right:auto}.tray .trio{width:52px;flex:none}
+
+/* ---------- 6. Live mark: three triangles, one per service ---------- */
+.trio .body{fill:var(--on-ink)}.trio .cut{fill:var(--ink);transition:fill 200ms var(--ease)}
+.trio .cut.in{fill:var(--live)}
+
+/* END OF FILE. If this line is missing on GitHub, the file was cut off. Upload it again instead of pasting. */
