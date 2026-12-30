@@ -20,7 +20,8 @@ The Petrossoft Digital website. It has two pages that share one stylesheet and o
 
 1. On the repository page choose **Add file**, then **Upload files**.
 2. From a computer, drag in everything from the zip, with its folders, and commit. The pages need the `assets` folder to work.
-3. Open each changed file on GitHub and scroll to the bottom. The last line of each page and each `assets` file must say `END OF FILE`. If it does not, upload it again.
+3. 
+ Open each changed file on GitHub and scroll to the bottom. The last line of each page and each `assets` file must say `END OF FILE`. If it does not, upload it again.
 
 ## Change your details
 
