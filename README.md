@@ -81,3 +81,4 @@ If Google is unavailable or the daily limit is reached, visitors get the six que
 Add their address to the end of the link and the box is already filled in when they open it:
 
 `https://petrossoft-digital.github.io/petrossoft-dgtl/store-check/?url=theirstore.com`
+
