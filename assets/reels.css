@@ -70,7 +70,7 @@
 footer{padding-top:0}
 .strip{overflow:hidden;margin-bottom:var(--s8);-webkit-mask-image:var(--fade-edges);mask-image:var(--fade-edges)}
 .strip-run{display:flex;width:max-content;animation:slide 60s linear infinite}
-.strip img{width:150px;height:200px;object-fit:cover;display:block;margin-right:8px}
+.strip img{width:150px;height:200px;object-fit:cover;display:block;margin-right:2px}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#pause{display:none}.shot>img+img{opacity:0!important}}
 
