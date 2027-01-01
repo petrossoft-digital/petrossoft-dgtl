@@ -33,10 +33,10 @@ if(R.length){
     const cap='<path d="M18 6h24v10H18z"/>', front=cap+'<path d="M12 22h36v62H12z"/>';
     $('sends').innerHTML=shots.length?shots.map((s,i)=>`<span><img src="${esc(s)}" alt="Product photo ${i+1}" loading="lazy"></span>`).join('')
       :jar('Front',front+'<path d="M18 40h24v24H18z"/>')+jar('Back',front+'<path d="M19 42h22M19 50h22M19 58h14"/>')+jar('Side','<path d="M20 6h20v10H20zM17 22h26v62H17z"/><path d="M17 40h8v24h-8"/>');
-    $('sends-note').textContent=shots.length?'The photos this ad was made from.':'Photos from the front, back and sides. These drawings stand in for yours.';
+    $('sends-note').textContent=shots.length?'The photos this ad was made from.':'Front, back and side photos. These drawings stand in for yours.';
     $('gets').href=`https://www.instagram.com/reel/${encodeURIComponent(ad.post)}/`;
     $('gets').innerHTML=`<span class="frame">${img(ad,ad.title)}</span>`;
-    $('gets-note').textContent=`A finished ad like ${ad.title} (${ad.kind}). Tap to watch.`;
+    $('gets-note').textContent=`A video ad. Tap to watch ${ad.title} (${ad.kind}).`;
     $('proof').hidden=false;
   }
 
