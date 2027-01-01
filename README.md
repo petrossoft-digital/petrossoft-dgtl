@@ -8,6 +8,8 @@ The Petrossoft Digital website. It has two pages that share one stylesheet and o
 | `store-check/index.html` | Link check for stores, websites and social pages |
 | `store-check.html` | Sends old links to the new address |
 | `assets/settings.js` | **Your details, work, reviews and keys. The only file you normally edit** |
+| `assets/reels.css`, `assets/reels.js` | The moving reels on the home page |
+| `work/` | Still pictures and videos for the reels |
 | `assets/site.css`, `assets/site.js` | Look and shared functions, used by both pages |
 | `share.png` | Picture shown when the link is shared |
 | `brand/` | Logo files and the app icon |
@@ -34,6 +36,8 @@ Open `assets/settings.js`. Changes there appear on both pages. This file is shor
 ```
 
 Keep each video under 25 MB, which is GitHub's limit for browser uploads. Under 8 MB is kinder to visitors on mobile data.
+
+**Make the background reels move.** Put the original video in `work`, then fill `video: ""` on its line under `reels`. Until then the still picture is shown. Use short clips under 8 MB.
 
 **Add a review.** Use a real client's words, with their permission, inside `reviews: [ ]`:
 

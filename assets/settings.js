@@ -23,6 +23,22 @@ const SITE = {
   // Optional. Adds a "Visit the store" link to the Shopify work.
   storeUrl: "",
 
+  // Reels shown behind the top of the page, in the reel shelf and in the footer.
+  // still: a picture in the work folder. video: "" until you add the file, then
+  // "work/name.mp4" (under 8 MB, no sound needed). post: the Instagram reel code.
+  reels: [
+    { still: "work/zobo-bottle.jpg", video: "", post: "Dhiq5mvNFmO", title: "GoldenCrest Zobo", kind: "AI concept reel" },
+    { still: "work/newyear.jpg", video: "", post: "DhoDicrN3ef", title: "New Year, miniature town", kind: "AI reel" },
+    { still: "work/chewmoore-jar.jpg", video: "", post: "Dhk-lPxNXCg", title: "Chewmoore Snacks", kind: "AI product reel" },
+    { still: "work/fragrance.jpg", video: "", post: "DhpNL_2NhGe", title: "Tabitha Heavenly Fragrance", kind: "New Year commercial" },
+    { still: "work/puffpuff.jpg", video: "", post: "DhkxIAoN2yQ", title: "GoldenCrest puff-puff", kind: "AI concept reel" },
+    { still: "work/chewmoore-pour.jpg", video: "", post: "DhnD4gYtLbm", title: "Chewmoore Snacks, the pour", kind: "AI product reel" },
+    { still: "work/zobo-kitchen.jpg", video: "", post: "DhnOTLdtwKw", title: "Zobo in the kitchen", kind: "AI concept reel" },
+    { still: "work/puffpuff-tray.jpg", video: "", post: "DhiuNg9N3ie", title: "Puff-puff and Zobo", kind: "AI concept reel" },
+    { still: "work/zobo-fridge.jpg", video: "", post: "Dhlj-H0tTrF", title: "The last bottle", kind: "AI concept reel" },
+    { still: "work/perfume-screen.jpg", video: "", post: "DhkF-3rt5A8", title: "Product photo to video ad", kind: "AI reel" },
+  ],
+
   // Your ads and sites. The section appears once there is one entry.
   // Video: { file: "work/ad-1.mp4", poster: "work/ad-1.jpg", title: "Product name", note: "AI commercial, 15 seconds" },
   // Image: { file: "work/site-1.jpg", title: "Client name", note: "Website" },

@@ -34,6 +34,10 @@ Geologica, open licence. Headings use weight 900 with the sharpness setting (`SH
 
 Square corners. The only other shape is the equilateral play triangle, `--play`.
 
+## Reels
+
+The reels are the picture of the offer. They drift behind the headline, sit in a window beside each service and run along the footer. A triangle cut, the same as the logo, opens each service window. Visitors can pause the motion. Label concept work as concept work.
+
 ## Miniature sets
 
 Illustrations are drawn on the logo's 30 degree grid. The product is the largest thing in the scene and the crew is tiny. Use only Navy, Cyan, White and their shades. Skin is the one natural color. Present them as illustrations, never as client work.
