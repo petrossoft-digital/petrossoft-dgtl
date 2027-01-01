@@ -7,7 +7,7 @@
 .hero h1{font-size:clamp(2.6rem,1.3rem + 3.6vw,4.25rem)}
 .wall{position:absolute;inset:0 0 0 34%;z-index:0}
 .wall video{width:100%;height:100%;object-fit:cover;display:block}
-.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0,rgba(4,30,65,.7) 22%,rgba(4,30,65,0) 52%);pointer-events:none}
+.wall video{-webkit-mask-image:var(--fade-right);mask-image:var(--fade-right)}
 .deck{position:absolute;right:var(--s4);bottom:var(--s4);z-index:3;display:flex;gap:var(--s2)}
 .frame img{animation:push 7s ease-in-out infinite alternate}
 .shelf li:nth-child(even) .frame img{animation-name:pull}
@@ -19,7 +19,7 @@
 @media(max-width:860px){
   .hero{display:block;min-height:0}
   .wall{position:relative;inset:auto;aspect-ratio:1/1;max-height:56svh;width:100%}
-  .wall::after{background:linear-gradient(0deg,var(--navy) 0,rgba(4,30,65,0) 22%)}
+  .wall video{-webkit-mask-image:var(--fade-up);mask-image:var(--fade-up)}
   .hero .wrap{padding-block:var(--s4) var(--s7)}
   .deck{position:static;justify-content:center;padding:var(--s3) 20px 0}
 }
@@ -68,7 +68,7 @@
 
 /* ---------- Footer strip ---------- */
 footer{padding-top:0}
-.strip{overflow:hidden;margin-bottom:var(--s8)}
+.strip{overflow:hidden;margin-bottom:var(--s8);-webkit-mask-image:var(--fade-edges);mask-image:var(--fade-edges)}
 .strip-run{display:flex;width:max-content;animation:slide 60s linear infinite}
 .strip img{width:150px;height:200px;object-fit:cover;display:block;margin-right:8px}
 @keyframes slide{to{transform:translateX(-50%)}}

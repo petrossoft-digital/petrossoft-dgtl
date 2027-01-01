@@ -18,6 +18,21 @@ One play triangle, cut three times, makes the PS mark. Each cut stands for one s
 
 Everything else in part 1 of `assets/site.css` is a tint or shade of these. Navy on Cyan is 6.7:1. Cyan on White is 2.5:1, so never use Cyan for text on White.
 
+## Gradients and fades
+
+Straight linear gradients only, built from Navy, Cyan, White and their shades. No radial glows, no blur and no new hues. Tokens are in part 1 of `assets/site.css`.
+
+| Token | Direction | Use |
+|---|---|---|
+| `--g-ink` | 135 degrees | Dark sections: hero, sign language, footer, tray |
+| `--g-live` | 135 degrees | Main button on Navy, link check band |
+| `--g-paper` | Down | Soft light sections |
+| `--fade-right` | Left to right | Keeps the headline readable over moving picture |
+| `--fade-up` | Bottom to top | Same job on phones |
+| `--fade-edges` | Both sides | Moving strips enter and leave softly |
+
+The logo stays flat. The three fades are masks: the picture dissolves into whatever sits behind it, so there is no visible seam. Text sits on the faded side, never over the clear picture.
+
 ## Type
 
 Geologica, open licence. Headings use weight 900 with the sharpness setting (`SHRP`) at 100, which cuts the letter ends to match the mark. Text uses weight 400 with sharpness at 0. Sentence case everywhere except the logo and service names.
