@@ -51,7 +51,7 @@ Square corners. The only other shape is the equilateral play triangle, `--play`.
 
 ## Reels
 
-The reels are the picture of the offer. A showreel cut on the beat plays behind the headline. Sound starts only when the visitor asks. They also sit in a window beside each service and run along the footer. A triangle cut, the same as the logo, opens each service window. Visitors can pause the motion. Label concept work as concept work.
+The reels are the picture of the offer. A showreel cut on the beat from the studio's own footage plays behind the headline. Leave out burnt-in captions, old logos and misspelled names. Sound starts only when the visitor asks. They also sit in a window beside each service and run along the footer. A triangle cut, the same as the logo, opens each service window. Visitors can pause the motion. Label concept work as concept work.
 
 The "Send photos. Get an ad." section sits under the headline. It shows drawings until there are real photos, and real photos must be the ones the shown ad was made from.
 

@@ -28,14 +28,14 @@ const SITE = {
   // "work/name.mp4" (under 8 MB, no sound needed). post: the Instagram reel code.
   reels: [
     { still: "work/zobo-bottle.jpg", video: "", post: "Dhiq5mvNFmO", title: "GoldenCrest Zobo", kind: "AI concept reel" },
-    { still: "work/newyear.jpg", video: "", post: "DhoDicrN3ef", title: "New Year, miniature town", kind: "AI reel" },
-    { still: "work/chewmoore-jar.jpg", video: "", post: "Dhk-lPxNXCg", title: "Chewmoore Snacks", kind: "AI product reel" },
-    { still: "work/fragrance.jpg", video: "", post: "DhpNL_2NhGe", title: "Tabitha Heavenly Fragrance", kind: "New Year commercial" },
+    { still: "work/newyear.jpg", video: "work/newyear.mp4", post: "DhoDicrN3ef", title: "New Year, miniature town", kind: "AI reel" },
+    { still: "work/chewmoore-jar.jpg", video: "work/chewmoore-jar.mp4", post: "Dhk-lPxNXCg", title: "Chewmoore Snacks", kind: "AI product reel" },
+    { still: "work/fragrance.jpg", video: "work/fragrance.mp4", post: "DhpNL_2NhGe", title: "Tabitha Heavenly Fragrance", kind: "New Year commercial" },
     { still: "work/puffpuff.jpg", video: "", post: "DhkxIAoN2yQ", title: "GoldenCrest puff-puff", kind: "AI concept reel" },
-    { still: "work/chewmoore-pour.jpg", video: "", post: "DhnD4gYtLbm", title: "Chewmoore Snacks, the pour", kind: "AI product reel" },
-    { still: "work/zobo-kitchen.jpg", video: "", post: "DhnOTLdtwKw", title: "Zobo in the kitchen", kind: "AI concept reel" },
+    { still: "work/chewmoore-pour.jpg", video: "work/chewmoore-pour.mp4", post: "DhnD4gYtLbm", title: "Chewmoore Snacks, the pour", kind: "AI product reel" },
+    { still: "work/zobo-kitchen.jpg", video: "work/zobo-kitchen.mp4", post: "DhnOTLdtwKw", title: "Zobo in the kitchen", kind: "AI concept reel" },
     { still: "work/puffpuff-tray.jpg", video: "", post: "DhiuNg9N3ie", title: "Puff-puff and Zobo", kind: "AI concept reel" },
-    { still: "work/zobo-fridge.jpg", video: "", post: "Dhlj-H0tTrF", title: "The last bottle", kind: "AI concept reel" },
+    { still: "work/zobo-fridge.jpg", video: "work/zobo-fridge.mp4", post: "Dhlj-H0tTrF", title: "The last bottle", kind: "AI concept reel" },
     { still: "work/perfume-screen.jpg", video: "", post: "DhkF-3rt5A8", title: "Product photo to video ad", kind: "AI reel" },
   ],
 
