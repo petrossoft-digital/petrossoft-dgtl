@@ -74,3 +74,7 @@ Every state is also written in words. Buttons are at least 48px tall.
 ## Writing
 
 Say what the visitor sends, what they get and what to do next. No claims about results until there are results to show.
+
+## Music
+
+The showreel uses 8 bars at 118 BPM from "Gilded Lagos", made with Google Gemini. Cuts land on the beat, so a new track means re-cutting `work/showreel.mp4`.
