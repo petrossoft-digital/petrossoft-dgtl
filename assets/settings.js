@@ -39,6 +39,11 @@ const SITE = {
     { still: "work/perfume-screen.jpg", video: "", post: "DhkF-3rt5A8", title: "Product photo to video ad", kind: "AI reel" },
   ],
 
+  // "Send photos. Get an ad." section. post: the reel code of one reel listed above.
+  // photos: leave empty to show drawings. Add only the photos that ad was really made
+  // from, for example ["work/front.jpg", "work/back.jpg", "work/side.jpg"].
+  example: { post: "Dhiq5mvNFmO", photos: [] },
+
   // Your ads and sites. The section appears once there is one entry.
   // Video: { file: "work/ad-1.mp4", poster: "work/ad-1.jpg", title: "Product name", note: "AI commercial, 15 seconds" },
   // Image: { file: "work/site-1.jpg", title: "Client name", note: "Website" },

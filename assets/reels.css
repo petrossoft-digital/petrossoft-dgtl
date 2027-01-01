@@ -24,6 +24,24 @@
   .deck{position:static;justify-content:center;padding:var(--s3) 20px 0}
 }
 
+/* ---------- Photos in, ad out ---------- */
+.swap-row{display:grid;grid-template-columns:minmax(0,1.35fr) auto minmax(0,.65fr);gap:var(--s6);align-items:start}
+.sends,.gets{height:380px}
+.sends{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s3)}
+.sends span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);background:var(--paper-deep);min-height:0;overflow:hidden}
+.sends svg{width:62%;max-width:120px;fill:none;stroke:var(--ink);stroke-width:2}
+.sends img{width:100%;height:100%;object-fit:cover}
+.sends small{font-weight:650}
+.gets{display:block}.gets .frame{height:100%;aspect-ratio:auto}
+.gets:hover img,.gets:focus-visible img{transform:scale(1.06)}
+.arrow{align-self:center;width:42px;height:48px;margin-bottom:48px;background:var(--cyan);clip-path:var(--play)}
+.swap-row figcaption{margin-top:var(--s3)}.swap-row figcaption b{display:block}.swap-row figcaption span{color:var(--ink-soft)}
+@media(max-width:860px){
+  .swap-row{grid-template-columns:minmax(0,1fr)}
+  .sends{height:200px}.gets{height:min(440px,120vw)}
+  .arrow{justify-self:center;margin:0;transform:rotate(90deg)}
+}
+
 /* ---------- Service windows: the picture is cut by the logo's triangle ---------- */
 .svc li.has-shot label{padding-right:236px;min-height:250px;align-content:center}
 .shot{position:absolute;top:0;bottom:0;right:0;width:212px;overflow:hidden;background:var(--navy);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 28px),34px 50%,0 calc(50% - 28px));pointer-events:none}

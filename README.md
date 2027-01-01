@@ -37,6 +37,8 @@ Open `assets/settings.js`. Changes there appear on both pages. This file is shor
 
 Keep each video under 25 MB, which is GitHub's limit for browser uploads. Under 8 MB is kinder to visitors on mobile data.
 
+**Show a real before and after.** Put the product photos in `work`, then list them under `example` in `settings.js`, with the reel code of the ad made from them.
+
 **Make the background reels move.** Put the original video in `work`, then fill `video: ""` on its line under `reels`. Until then the still picture is shown. Use short clips under 8 MB.
 
 **Add a review.** Use a real client's words, with their permission, inside `reviews: [ ]`:

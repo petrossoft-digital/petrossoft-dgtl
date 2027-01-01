@@ -25,14 +25,30 @@ if(R.length){
   const row=R.map(r=>img(r)).join('');
   $('strip').innerHTML=`<div class="strip-run">${row}${row}</div>`;
 
-  /* Shelf: a tap plays the real reel here, sound included */
+  /* Photos in, ad out */
+  const ex=SITE.example||{}, ad=R.find(r=>r.post===ex.post);
+  if(ad){
+    const shots=(ex.photos||[]).filter(Boolean);
+    const jar=(name,body)=>`<span><svg viewBox="0 0 60 90" aria-hidden="true">${body}</svg><small>${name}</small></span>`;
+    const cap='<path d="M18 6h24v10H18z"/>', front=cap+'<path d="M12 22h36v62H12z"/>';
+    $('sends').innerHTML=shots.length?shots.map((s,i)=>`<span><img src="${esc(s)}" alt="Product photo ${i+1}" loading="lazy"></span>`).join('')
+      :jar('Front',front+'<path d="M18 40h24v24H18z"/>')+jar('Back',front+'<path d="M19 42h22M19 50h22M19 58h14"/>')+jar('Side','<path d="M20 6h20v10H20zM17 22h26v62H17z"/><path d="M17 40h8v24h-8"/>');
+    $('sends-note').textContent=shots.length?'The photos this ad was made from.':'Photos from the front, back and sides. These drawings stand in for yours.';
+    $('gets').href=`https://www.instagram.com/reel/${encodeURIComponent(ad.post)}/`;
+    $('gets').innerHTML=`<span class="frame">${img(ad,ad.title)}</span>`;
+    $('gets-note').textContent=`A finished ad like ${ad.title} (${ad.kind}). Tap to watch.`;
+    $('proof').hidden=false;
+  }
+
+  /* A tap plays the real reel here, sound included */
   const player=$('player'), hero=$('hero-reel');
-  $('shelf').addEventListener('click',e=>{
-    const a=e.target.closest('a'); if(!a||!player.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault(); const r=R[[...$('shelf').querySelectorAll('a')].indexOf(a)];
-    setSound(false); $('player-title').textContent=r.title;
+  const play=(e,r)=>{
+    if(!player.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault(); setSound(false); $('player-title').textContent=r.title;
     $('player-body').innerHTML=`<iframe src="https://www.instagram.com/reel/${encodeURIComponent(r.post)}/embed/" title="${esc(r.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-    player.showModal(); held=true; run()});
+    player.showModal(); held=true; run()};
+  $('shelf').addEventListener('click',e=>{const a=e.target.closest('a'); if(a)play(e,R[[...$('shelf').querySelectorAll('a')].indexOf(a)])});
+  if(ad)$('gets').addEventListener('click',e=>play(e,ad));
   $('player-close').addEventListener('click',()=>player.close());
   player.addEventListener('close',()=>{$('player-body').innerHTML='';held=false;run()});
 

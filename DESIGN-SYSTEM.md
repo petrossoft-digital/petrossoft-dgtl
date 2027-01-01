@@ -53,6 +53,8 @@ Square corners. The only other shape is the equilateral play triangle, `--play`.
 
 The reels are the picture of the offer. A showreel cut on the beat plays behind the headline. Sound starts only when the visitor asks. They also sit in a window beside each service and run along the footer. A triangle cut, the same as the logo, opens each service window. Visitors can pause the motion. Label concept work as concept work.
 
+The "Send photos. Get an ad." section sits under the headline. It shows drawings until there are real photos, and real photos must be the ones the shown ad was made from.
+
 ## Miniature sets
 
 Illustrations are drawn on the logo's 30 degree grid. The product is the largest thing in the scene and the crew is tiny. Use only Navy, Cyan, White and their shades. Skin is the one natural color. Present them as illustrations, never as client work.
