@@ -7,11 +7,6 @@ if(R.length){
   const img=(r,alt='')=>`<img src="${esc(r.still)}" alt="${esc(alt)}" decoding="async">`;
   const media=(r,alt)=>r.video&&motion?`<video src="${esc(r.video)}" poster="${esc(r.still)}" muted loop playsinline preload="none" aria-label="${esc(alt||r.title)}"></video>`:img(r,alt);
 
-  /* Hero: four columns, each list repeated once so the drift has no seam */
-  $('wall').innerHTML=[0,1,2,3].map(c=>{
-    const set=[0,1,2].map(n=>R[(c*3+n)%R.length]).map(r=>`<div class="tile">${media(r)}</div>`).join('');
-    return `<div class="col">${set}${set}</div>`}).join('');
-
   /* Services: a window for each */
   const pick=n=>R.find(r=>r.still.includes(n))||R[0];
   const two=(a,b)=>`<span class="shot two-up" aria-hidden="true">${img(pick(a))}${img(pick(b))}</span>`;
@@ -30,17 +25,28 @@ if(R.length){
   const row=R.map(r=>img(r)).join('');
   $('strip').innerHTML=`<div class="strip-run">${row}${row}</div>`;
 
-  /* Videos play only while on screen, never more than four at once */
-  let paused=false; const seen=new Set();
-  const run=()=>{let n=0;document.querySelectorAll('video').forEach(v=>{
-    if(!paused&&seen.has(v)&&n<4){n++;v.play().catch(()=>{})}else v.pause()})};
-  const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run()});
-  document.querySelectorAll('video').forEach(v=>{v.muted=true;io.observe(v)});
+  /* Shelf: a tap plays the real reel here, sound included */
+  const player=$('player'), hero=$('hero-reel');
+  $('shelf').addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a||!player.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault(); const r=R[[...$('shelf').querySelectorAll('a')].indexOf(a)];
+    setSound(false); $('player-title').textContent=r.title;
+    $('player-body').innerHTML=`<iframe src="https://www.instagram.com/reel/${encodeURIComponent(r.post)}/embed/" title="${esc(r.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    player.showModal(); held=true; run()});
+  $('player-close').addEventListener('click',()=>player.close());
+  player.addEventListener('close',()=>{$('player-body').innerHTML='';held=false;run()});
 
-  if(motion){const b=$('pause');b.hidden=false;
-    b.addEventListener('click',()=>{paused=!paused;document.body.classList.toggle('still',paused);b.textContent=paused?'Play motion':'Pause motion';run()})}
-  else document.body.classList.add('still');
-}
+  /* Videos play only while on screen */
+  let paused=!motion, held=false; const seen=new Set();
+  const run=()=>{document.querySelectorAll('video').forEach(v=>{!paused&&!held&&seen.has(v)?v.play().catch(()=>{}):v.pause()});
+    document.body.classList.toggle('still',paused);$('pause').textContent=paused?'Play motion':'Pause motion'};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run()},{threshold:.25});
+  document.querySelectorAll('video').forEach(v=>{v.muted=true;io.observe(v)});
+  function setSound(on){hero.muted=!on;$('sound').setAttribute('aria-pressed',on);$('sound').textContent=on?'Sound off':'Sound on'}
+  $('sound').addEventListener('click',()=>{const on=hero.muted;setSound(on);if(on){paused=false;hero.currentTime=0;seen.add(hero);run()}});
+  $('pause').addEventListener('click',()=>{paused=!paused;if(paused)setSound(false);run()});
+  run();
+} else {$('sound').hidden=$('pause').hidden=true}
 }
 
 /* END OF FILE. If this line is missing on GitHub, the file was cut off. Upload it again instead of pasting. */

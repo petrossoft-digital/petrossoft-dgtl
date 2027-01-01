@@ -103,8 +103,11 @@
 
 <main id="top">
 <section class="hero on-ink">
-  <div class="wall" id="wall" aria-hidden="true"></div>
-  <button class="pause" id="pause" type="button" hidden>Pause motion</button>
+  <div class="wall"><video id="hero-reel" src="work/showreel.mp4" poster="work/showreel.jpg" muted loop playsinline preload="metadata" aria-label="Showreel of Petrossoft Digital reels, with music"></video></div>
+  <div class="deck">
+    <button class="btn live" id="sound" type="button" aria-pressed="false">Sound on</button>
+    <button class="pause" id="pause" type="button">Pause motion</button>
+  </div>
   <div class="wrap">
   <div class="hero-copy">
     <h1>Your product, filmed without a film crew.</h1>
@@ -139,7 +142,7 @@
 
 <section class="section" id="work"><div class="wrap">
   <div id="shelf-block" hidden>
-    <div class="head"><h2>Reels we have made</h2><p class="lead">AI concept reels and commercials. Tap one to watch it with sound on Instagram.</p></div>
+    <div class="head"><h2>Reels we have made</h2><p class="lead">AI concept reels and commercials. Tap one to watch it here, with sound.</p></div>
     <ul class="shelf" id="shelf" tabindex="0" aria-label="Reels, scroll sideways"></ul>
   </div>
   <div class="reel" id="reel" hidden></div>
@@ -187,6 +190,10 @@
 </div></section>
 </main>
 
+<dialog class="player" id="player" aria-label="Reel player">
+  <div class="player-bar"><b id="player-title"></b><button class="pause" id="player-close" type="button">Close</button></div>
+  <div id="player-body"></div>
+</dialog>
 <footer class="on-ink"><div class="strip" id="strip" aria-hidden="true"></div><div class="wrap">
   <p class="sign-off">Let’s build something iconic.</p>
   <div class="foot"><a class="logo" href="#top" aria-label="Petrossoft Digital, back to top"><svg viewBox="0 -0.2 85.62 12.4" aria-hidden="true"><use href="#logo"/></svg></a>

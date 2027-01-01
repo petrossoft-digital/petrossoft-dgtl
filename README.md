@@ -9,7 +9,7 @@ The Petrossoft Digital website. It has two pages that share one stylesheet and o
 | `store-check.html` | Sends old links to the new address |
 | `assets/settings.js` | **Your details, work, reviews and keys. The only file you normally edit** |
 | `assets/reels.css`, `assets/reels.js` | The moving reels on the home page |
-| `work/` | Still pictures and videos for the reels |
+| `work/` | Still pictures, reel videos and the showreel with its music |
 | `assets/site.css`, `assets/site.js` | Look and shared functions, used by both pages |
 | `share.png` | Picture shown when the link is shared |
 | `brand/` | Logo files and the app icon |
